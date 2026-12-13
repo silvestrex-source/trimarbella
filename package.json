@@ -1,0 +1,19 @@
+{
+  "name": "club-serman-triatlon-marbella",
+  "version": "2.0.0",
+  "description": "Web del Club Serman Triatlón Marbella - Frontend completo + Panel admin (noticias, galería, colaboradores, entrenadores, inscripciones)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "better-sqlite3": "^9.4.0",
+    "multer": "^1.4.5-lts.1",
+    "express-session": "^1.17.3"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

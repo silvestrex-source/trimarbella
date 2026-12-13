@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Galería de fotos del Club Serman Triatlón Marbella - Entrenamientos, competiciones, eventos y convivencia.">
+  <title>Galería | Club Serman Triatlón Marbella</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Lightbox styles inline para galería */
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .lightbox .close-btn {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .lightbox .close-btn:hover { opacity: 1; }
+    .lightbox .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      font-size: 2.5rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      opacity: 0.8;
+    }
+    .lightbox .nav-btn:hover { background: rgba(255,255,255,0.4); opacity: 1; }
+    .lightbox .prev-btn { left: 1.5rem; }
+    .lightbox .next-btn { right: 1.5rem; }
+    .lightbox .counter {
+      position: absolute;
+      bottom: 1.5rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+    }
+    .lightbox .caption {
+      position: absolute;
+      bottom: 4rem;
+      color: white;
+      max-width: 80vw;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+    @media (max-width: 600px) {
+      .lightbox .nav-btn { width: 44px; height: 44px; font-size: 1.8rem; }
+      .lightbox .prev-btn { left: 0.5rem; }
+      .lightbox .next-btn { right: 0.5rem; }
+      .lightbox .close-btn { top: 0.5rem; right: 0.5rem; font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar__marca">
+      <span class="punto"></span>
+      Club Serman Triatlón <strong>Marbella</strong>
+    </div>
+    <ul class="navbar__enlaces">
+      <li><a href="index.html" class="nav-link">Inicio</a></li>
+      <li><a href="escuela.html" class="nav-link">La Escuela</a></li>
+      <li><a href="adultos.html" class="nav-link">Adultos</a></li>
+      <li><a href="galeria.html" class="nav-link activo">Galería</a></li>
+      <li><a href="noticias.html" class="nav-link">Noticias</a></li>
+      <li><a href="inscribete.html" class="nav-link">Inscríbete</a></li>
+      <li><a href="admin/" class="btn-admin">Administrar</a></li>
+    </ul>
+    <a href="https://wa.me/34655853395?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20Club%20Serman%20Triatl%C3%B3n%20Marbella" target="_blank" class="btn-contacto">Prueba una clase gratis</a>
+  </nav>
+
+  <header class="hero" style="padding: 4rem 1.5rem 3.5rem;">
+    <div class="hero__contenido" style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <span class="hero__etiqueta">Galería · Club Serman Triatlón Marbella</span>
+      <h1 class="hero__titulo" style="font-size: clamp(2rem, 5vw, 3.5rem);">Momentos<br>que quedan.</h1>
+      <p class="hero__subtitulo" style="max-width: 700px; margin: 0 auto 2rem;">
+        Entrenamientos, competiciones, viajes, convivencias y mucha diversión.
+        Haz clic en cualquier foto para ampliarla.
+      </p>
+    </div>
+  </header>
+
+  <section class="seccion container">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
+      <h2 class="titulo-seccion" style="margin:0;"><span class="numero">01</span><span class="texto">Todas las fotos</span></h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="filtro-btn activo" data-filtro="todas" style="background:var(--azul-profundo); color:white; border:none; padding:0.5rem 1rem; border-radius:6px; font-weight:700; cursor:pointer;">Todas</button>
+        <button class="filtro-btn" data-filtro="entrenos" style="background:var(--blanco); color:var(--azul-profundo); border:1px solid var(--borde); padding:0.5rem 1rem; border-radius:6px; font-weight:700; cursor:pointer;">Entrenos</button>
+        <button class="filtro-btn" data-filtro="competiciones" style="background:var(--blanco); color:var(--azul-profundo); border:1px solid var(--borde); padding:0.5rem 1rem; border-radius:6px; font-weight:700; cursor:pointer;">Competiciones</button>
+        <button class="filtro-btn" data-filtro="eventos" style="background:var(--blanco); color:var(--azul-profundo); border:1px solid var(--borde); padding:0.5rem 1rem; border-radius:6px; font-weight:700; cursor:pointer;">Eventos</button>
+        <button class="filtro-btn" data-filtro="escuela" style="background:var(--blanco); color:var(--azul-profundo); border:1px solid var(--borde); padding:0.5rem 1rem; border-radius:6px; font-weight:700; cursor:pointer;">Escuela</button>
+      </div>
+    </div>
+
+    <div class="galeria-grid" id="galeria-grid">
+      <!-- Se inyectan las fotos desde JS -->
+    </div>
+
+    <div id="galeria-vacio" class="vacio" style="display:none; grid-column:1/-1;">
+      No hay fotos en esta categoría. <a href="admin/" style="color:var(--azul-mar);">Sube alguna desde el panel</a>.
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="close-btn" id="lightbox-close" aria-label="Cerrar">×</button>
+    <button class="nav-btn prev-btn" id="lightbox-prev" aria-label="Anterior">‹</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="caption" id="lightbox-caption"></div>
+    <div class="counter" id="lightbox-counter"></div>
+    <button class="nav-btn next-btn" id="lightbox-next" aria-label="Siguiente">›</button>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__marca">
+            <span class="punto"></span>
+            Club Serman Triatlón <strong>Marbella</strong>
+          </div>
+          <p class="footer__descripcion">
+            Club deportivo dedicado al triatlón en Marbella y la Costa del Sol desde 2004.
+            Escuela para niños desde 5 años, grupos de adultos y equipo de competición.
+          </p>
+          <div class="footer__redes">
+            <a href="https://www.facebook.com/triatlonmarbella/" target="_blank" rel="noopener" title="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.instagram.com/triatlonmarbella?igsh=MW81dG85ajduNmd2OA==" target="_blank" rel="noopener" title="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>El club</div>
+          <ul class="footer__lista">
+            <li><a href="index.html#quienes-somos">Quiénes somos</a></li>
+            <li><a href="escuela.html">La Escuela</a></li>
+            <li><a href="adultos.html">Adultos</a></li>
+            <li><a href="noticias.html">Noticias</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>Entrena con nosotros</div>
+          <ul class="footer__lista">
+            <li><a href="escuela.html">Escuela (5+ años)</a></li>
+            <li><a href="adultos.html">Grupos adultos</a></li>
+            <li><a href="inscribete.html">Equipo competición</a></li>
+            <li><a href="inscribete.html">Clase de prueba gratis</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>Contacto</div>
+          <div class="footer__contacto">
+            <p>📞 <a href="tel:+34655853395">655 853 395</a></p>
+            <p>✉️ <a href="mailto:info@triatlonmarbella.com">info@triatlonmarbella.com</a></p>
+            <p>📍 Marbella, Málaga</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer__divisor">
+        &copy; 2025 Club Serman Triatlón Marbella. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Datos de la galería (en producción vendrían de la API /api/galeria)
+    const galeriaFotos = [
+      // Entrenos
+      { src: 'https://images.unsplash.com/photo-1544717304-23676e7e172e?w=1200&q=80', alt: 'Entrenamiento natación grupo adultos', categoria: 'entrenos', titulo: 'Sesión de natación - Grupo Adultos' },
+      { src: 'https://images.unsplash.com/photo-1517839609814-752b0a9a72c2?w=1200&q=80', alt: 'Entrenamiento ciclismo Marbella', categoria: 'entrenos', titulo: 'Salida en bici - Parque Nagüeles' },
+      { src: 'https://images.unsplash.com/photo-1552022645-c488c2e969f6?w=1200&q=80', alt: 'Entrenamiento carrera pista', categoria: 'entrenos', titulo: 'Series en pista de atletismo' },
+      { src: 'https://images.unsplash.com/photo-1526525068870-899332cbfbc1?w=1200&q=80', alt: 'Transición entrenando', categoria: 'entrenos', titulo: 'Entrenamiento de transiciones' },
+      // Competiciones
+      { src: 'https://images.unsplash.com/photo-1461896836934-65d7e85e4134?w=1200&q=80', alt: 'Salida triatlón Marbella', categoria: 'competiciones', titulo: 'Salida XXV Triatlón Ciudad de Marbella' },
+      { src: 'https://images.unsplash.com/photo-1552022645-c488c2e969f6?w=1200&q=80', alt: 'Podio triatlón', categoria: 'competiciones', titulo: 'Podio Campeonato de Andalucía' },
+      { src: 'https://images.unsplash.com/photo-1544717304-23676e7e172e?w=1200&q=80', alt: 'Meta triatlón', categoria: 'competiciones', titulo: 'Cruce de meta - Circuito Escolar' },
+      { src: 'https://images.unsplash.com/photo-1571019613442-13b9fec401c6?w=1200&q=80', alt: 'Duatlón cross', categoria: 'competiciones', titulo: 'Copa Andalucía Duatlón Cross - Agatha Andrade 3ª' },
+      // Eventos
+      { src: 'https://images.unsplash.com/photo-1517839609814-752b0a9a72c2?w=1200&q=80', alt: 'Convivencia club', categoria: 'eventos', titulo: 'Convivencia fin de temporada' },
+      { src: 'https://images.unsplash.com/photo-1552022645-c488c2e969f6?w=1200&q=80', alt: 'Viaje competición', categoria: 'eventos', titulo: 'Viaje a Campeonato de España' },
+      { src: 'https://images.unsplash.com/photo-1526525068870-899332cbfbc1?w=1200&q=80', alt: 'Entrega trofeos', categoria: 'eventos', titulo: 'Gala anual del club' },
+      { src: 'https://images.unsplash.com/photo-1544717304-23676e7e172e?w=1200&q=80', alt: 'Clínic técnica', categoria: 'eventos', titulo: 'Clínic de técnica con pro' },
+      // Escuela
+      { src: 'https://images.unsplash.com/photo-1571019613442-13b9fec401c6?w=1200&q=80', alt: 'Niños nadando', categoria: 'escuela', titulo: 'Escuela - Clase de natación' },
+      { src: 'https://images.unsplash.com/photo-1544717304-23676e7e172e?w=1200&q=80', alt: 'Niños en bici', categoria: 'escuela', titulo: 'Escuela - Habilidades en bici' },
+      { src: 'https://images.unsplash.com/photo-1517839609814-752b0a9a72c2?w=1200&q=80', alt: 'Niños corriendo', categoria: 'escuela', titulo: 'Escuela - Juegos de carrera' },
+      { src: 'https://images.unsplash.com/photo-1552022645-c488c2e969f6?w=1200&q=80', alt: 'Equipo escuela', categoria: 'escuela', titulo: 'Equipo escuela - Campeonato Escolar' },
+    ];
+
+    let currentIndex = 0;
+    let filteredFotos = [...galeriaFotos];
+    const grid = document.getElementById('galeria-grid');
+    const vacio = document.getElementById('galeria-vacio');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+
+    function renderGaleria() {
+      if (!grid) return;
+      if (filteredFotos.length === 0) {
+        grid.innerHTML = '';
+        if (vacio) vacio.style.display = 'block';
+        return;
+      }
+      if (vacio) vacio.style.display = 'none';
+      grid.innerHTML = filteredFotos.map((foto, i) => `
+        <div class="galeria-preview-item" data-index="${i}" data-categoria="${foto.categoria}" tabindex="0" role="button" aria-label="${foto.titulo}">
+          <img src="${foto.src}" alt="${foto.alt}" loading="lazy">
+        </div>
+      `).join('');
+
+      // Click en item
+      grid.querySelectorAll('.galeria-preview-item').forEach(item => {
+        item.addEventListener('click', () => openLightbox(parseInt(item.dataset.index)));
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(parseInt(item.dataset.index));
+          }
+        });
+      });
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      const foto = filteredFotos[currentIndex];
+      lightboxImg.src = foto.src;
+      lightboxImg.alt = foto.alt;
+      lightboxCaption.textContent = foto.titulo;
+      lightboxCounter.textContent = `${currentIndex + 1} / ${filteredFotos.length}`;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(dir) {
+      currentIndex = (currentIndex + dir + filteredFotos.length) % filteredFotos.length;
+      const foto = filteredFotos[currentIndex];
+      lightboxImg.src = foto.src;
+      lightboxImg.alt = foto.alt;
+      lightboxCaption.textContent = foto.titulo;
+      lightboxCounter.textContent = `${currentIndex + 1} / ${filteredFotos.length}`;
+    }
+
+    // Filtros
+    document.querySelectorAll('.filtro-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filtro-btn').forEach(b => {
+          b.classList.remove('activo');
+          b.style.background = 'var(--blanco)';
+          b.style.color = 'var(--azul-profundo)';
+          b.style.border = '1px solid var(--borde)';
+        });
+        btn.classList.add('activo');
+        btn.style.background = 'var(--azul-profundo)';
+        btn.style.color = 'white';
+        btn.style.border = 'none';
+
+        const filtro = btn.dataset.filtro;
+        if (filtro === 'todas') {
+          filteredFotos = [...galeriaFotos];
+        } else {
+          filteredFotos = galeriaFotos.filter(f => f.categoria === filtro);
+        }
+        renderGaleria();
+      });
+    });
+
+    // Lightbox events
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+    lightboxNext.addEventListener('click', () => navigateLightbox(1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+
+    // Touch swipe para móvil
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+    lightbox.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        navigateLightbox(diff > 0 ? 1 : -1);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', renderGaleria);
+  </script>
+</body>
+</html>

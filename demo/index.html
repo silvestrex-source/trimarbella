@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Triatlón Marbella — Demo (funciona sin instalar nada)</title>
+<style>
+  /* ---------- Club Triatlón Marbella - Estilo Tri Infinity (azul, blanco, amarillo) ---------- */
+  :root{
+    --azul-profundo:#0b2545;--azul-mar:#1d5fae;--azul-fuerte:#083d6b;
+    --azul-claro:#e3f2fd;--azul-suave:#f5f9fd;--amarillo:#facc15;
+    --amarillo-oscuro:#d97706;--blanco:#ffffff;--gris-texto:#334155;
+    --gris-suave:#f8fafc;--borde:#cbd5e1;--sombra:0 4px 12px rgba(11,37,69,0.08);
+    --sombra-fuerte:0 12px 32px rgba(11,37,69,0.14);--radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--gris-texto);background:var(--blanco);line-height:1.6;overflow-x:hidden;}
+  a{color:var(--azul-mar);text-decoration:none;}a:hover{color:var(--amarillo-oscuro);}
+  img{max-width:100%;display:block;}
+  .navbar{position:sticky;top:0;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);color:var(--azul-profundo);padding:0.85rem 1.5rem;box-shadow:0 2px 10px rgba(11,37,69,0.06);z-index:100;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;border-bottom:1px solid var(--borde);}
+  .navbar__marca{font-size:1.45rem;font-weight:800;color:var(--azul-profundo);letter-spacing:-0.5px;margin-right:auto;display:flex;align-items:center;gap:0.55rem;}
+  .navbar__marca .punto{width:10px;height:10px;background:var(--amarillo);border-radius:50%;box-shadow:0 0 0 3px rgba(250,204,21,0.3);}
+  .navbar__enlaces{display:flex;gap:1.6rem;list-style:none;margin-left:auto;flex-wrap:wrap;}
+  .navbar__enlaces a{color:var(--azul-profundo);font-weight:600;text-decoration:none;font-size:0.95rem;padding:0.4rem 0.6rem;border-radius:6px;transition:all .3s ease;}
+  .navbar__enlaces a:hover,.navbar__enlaces a.activo{color:var(--amarillo);background:rgba(250,204,21,0.12);}
+  .btn-admin{background:transparent;color:var(--azul-profundo);text-decoration:none;padding:0.45rem 1rem;border-radius:6px;font-weight:700;border:1px solid var(--borde);font-size:0.9rem;margin-left:0.5rem;}
+  .btn-admin:hover{background:var(--azul-claro);border-color:var(--azul-mar);}
+  .btn-contacto{background:var(--amarillo);color:var(--azul-profundo)!important;font-weight:800;padding:0.55rem 1.2rem;border-radius:8px;text-decoration:none;border:none;cursor:pointer;font-size:0.95rem;box-shadow:0 4px 10px rgba(250,204,21,0.35);}
+  .btn-contacto:hover{background:var(--amarillo-oscuro);color:var(--blanco)!important;text-decoration:none;}
+  .hero{position:relative;background:linear-gradient(135deg,var(--azul-profundo)0%,var(--azul-fuerte)55%,var(--azul-mar)100%);color:var(--blanco);padding:5rem 1.5rem 4.5rem;text-align:center;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-10%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(250,204,21,0.15)0%,transparent 70%);border-radius:50%;z-index:0;}
+  .hero__contenido{position:relative;z-index:1;max-width:800px;margin:0 auto;}
+  .hero__etiqueta{display:inline-block;background:rgba(250,204,21,0.2);color:var(--amarillo);font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:0.4rem 1rem;border-radius:20px;margin-bottom:1rem;border:1px solid rgba(250,204,21,0.3);}
+  .hero__titulo{font-size:clamp(2.5rem,6vw,4rem);font-weight:900;line-height:1.05;margin-bottom:1rem;letter-spacing:-1px;}
+  .hero__subtitulo{font-size:clamp(1.1rem,2.5vw,1.4rem);opacity:0.95;max-width:700px;margin:0 auto 2rem;line-height:1.6;}
+  .hero__acciones{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:0.85rem 1.75rem;border-radius:var(--radius);font-weight:800;font-size:1rem;text-align:center;}
+  .btn--primario{background:var(--amarillo);color:var(--azul-profundo);box-shadow:0 4px 12px rgba(250,204,21,0.4);}
+  .btn--primario:hover{background:var(--amarillo-oscuro);color:var(--blanco);text-decoration:none;}
+  .btn--secundario{background:rgba(255,255,255,0.15);color:var(--blanco);border:1px solid rgba(255,255,255,0.4);}
+  .btn--secundario:hover{background:rgba(255,255,255,0.3);text-decoration:none;}
+  .container{max-width:1100px;margin:0 auto;padding:0 1.5rem;}
+  .seccion{padding:4rem 0;}
+  .seccion--gris{background:var(--azul-suave);}
+  .section-title{font-size:1.8rem;font-weight:800;color:var(--azul-profundo);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;letter-spacing:-0.5px;}
+  .section-title .numero{font-size:2.5rem;font-weight:900;color:var(--azul-claro);line-height:1;}
+  .section-title .texto{position:relative;}
+  .section-title .texto::after{content:'';position:absolute;left:0;bottom:-6px;width:40px;height:4px;background:var(--amarillo);border-radius:2px;}
+  .estadisticas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-bottom:3rem;}
+  .stat{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radius);padding:1.75rem 1.25rem;text-align:center;box-shadow:var(--sombra);transition:all .3s ease;}
+  .stat:hover{transform:translateY(-3px);box-shadow:var(--sombra-fuerte);border-color:var(--azul-mar);}
+  .stat__numero{font-size:2.5rem;font-weight:900;color:var(--azul-profundo);display:block;margin-bottom:0.25rem;}
+  .stat__label{font-size:0.9rem;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+  .stat .icono{font-size:1.5rem;color:var(--amarillo);margin-bottom:0.5rem;display:inline-block;}
+  .grid-noticias{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.75rem;}
+  .tarjeta{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radius);overflow:hidden;box-shadow:var(--sombra);transition:all .3s ease;display:flex;flex-direction:column;}
+  .tarjeta:hover{transform:translateY(-4px);box-shadow:var(--sombra-fuerte);border-color:var(--azul-mar);}
+  .tarjeta__imagen-wrap{width:100%;height:210px;position:relative;overflow:hidden;background:var(--azul-claro);}
+  .tarjeta__imagen{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .tarjeta:hover .tarjeta__imagen{transform:scale(1.05);}
+  .tarjeta__categoria{position:absolute;top:12px;left:12px;background:rgba(250,204,21,0.95);color:var(--azul-profundo);font-size:0.75rem;font-weight:800;padding:0.35rem 0.8rem;border-radius:20px;z-index:2;text-transform:uppercase;letter-spacing:0.5px;}
+  .tarjeta__cuerpo{padding:1.25rem;flex:1;display:flex;flex-direction:column;}
+  .tarjeta__fecha{font-size:0.8rem;color:var(--azul-mar);font-weight:800;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.4px;}
+  .tarjeta__titulo{font-size:1.1rem;font-weight:800;color:var(--azul-profundo);margin-bottom:0.5rem;line-height:1.3;}
+  .tarjeta__resumen{font-size:0.95rem;color:#475569;margin-bottom:1rem;flex:1;}
+  .tarjeta__pie{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:0.75rem;border-top:1px solid var(--borde);}
+  .btn-ver{background:var(--azul-profundo);color:var(--blanco);padding:0.5rem 0.95rem;border-radius:8px;font-size:0.85rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:all .3s ease;}
+  .btn-ver:hover{background:var(--amarillo-oscuro);color:var(--blanco);text-decoration:none;}
+  .tags{display:flex;gap:0.5rem;flex-wrap:wrap;}
+  .tag{font-size:0.7rem;padding:0.2rem 0.55rem;border-radius:10px;background:var(--azul-claro);color:var(--azul-fuerte);font-weight:800;}
+  .tag--pdf{background:#fff7e6;color:var(--amarillo-oscuro);}
+  .vacio{text-align:center;padding:3rem;color:#64748b;}
+  .btn-todas{display:inline-flex;align-items:center;gap:0.5rem;color:var(--azul-profundo);font-weight:800;font-size:0.95rem;margin-top:1rem;}
+  .btn-todas:hover{color:var(--amarillo-oscuro);}
+  .noticia-detalle{max-width:800px;margin:0 auto;padding:3rem 1.5rem;}
+  .noticia-detalle__volver{display:inline-flex;align-items:center;gap:0.5rem;color:var(--azul-mar);font-weight:700;font-size:0.95rem;margin-bottom:1.5rem;}
+  .noticia-detalle__volver:hover{color:var(--amarillo-oscuro);}
+  .noticia-detalle__meta{display:flex;gap:1rem;font-size:0.85rem;color:#64748b;margin-bottom:1rem;flex-wrap:wrap;}
+  .noticia-detalle__titulo{font-size:clamp(2rem,5vw,2.75rem);font-weight:900;color:var(--azul-profundo);line-height:1.2;margin-bottom:1.25rem;letter-spacing:-0.5px;}
+  .noticia-detalle__imagen{width:100%;height:400px;object-fit:cover;border-radius:var(--radius);margin-bottom:1.75rem;background:var(--gris-suave);border:1px solid var(--borde);}
+  .noticia-detalle__contenido{font-size:1.05rem;color:#334155;}
+  .noticia-detalle__contenido p{margin-bottom:1.25rem;}
+  .noticia-detalle__acciones{margin-top:2.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;}
+  .btn-enlace{background:var(--azul-profundo);color:var(--blanco);padding:0.7rem 1.4rem;border-radius:8px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;}
+  .btn-enlace:hover{background:var(--amarillo-oscuro);text-decoration:none;}
+  .btn-pdf{background:var(--amarillo);color:var(--azul-profundo);padding:0.7rem 1.4rem;border-radius:8px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;}
+  .btn-pdf:hover{background:var(--amarillo-oscuro);color:var(--blanco);text-decoration:none;}
+  .seccion-numerada{display:flex;gap:2.5rem;align-items:center;margin-bottom:4rem;flex-wrap:wrap;}
+  .seccion-numerada__numero{font-size:4rem;font-weight:900;color:var(--azul-claro);line-height:1;flex-shrink:0;}
+  .seccion-numerada__contenido{flex:1;min-width:260px;}
+  .seccion-numerada__titulo{font-size:1.6rem;font-weight:800;color:var(--azul-profundo);margin-bottom:0.75rem;}
+  .seccion-numerada__texto{color:#475569;margin-bottom:1rem;line-height:1.7;}
+  .seccion-numerada__imagen{flex:1;min-width:300px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--borde);box-shadow:var(--sombra);}
+  .seccion-numerada__imagen img{width:100%;height:100%;object-fit:cover;display:block;}
+  .footer{background:var(--azul-profundo);color:var(--blanco);padding:3.5rem 1.5rem 2rem;margin-top:4rem;}
+  .footer__top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;margin-bottom:2.5rem;}
+  .footer__marca{font-size:1.5rem;font-weight:800;color:var(--blanco);display:flex;align-items:center;gap:0.55rem;margin-bottom:1rem;}
+  .footer__marca .punto{width:10px;height:10px;background:var(--amarillo);border-radius:50%;}
+  .footer__descripcion{max-width:320px;color:#cbd5e1;font-size:0.95rem;line-height:1.7;}
+  .footer__redes{display:flex;gap:1rem;margin-top:1rem;}
+  .footer__redes a{color:#94a3b8;font-size:1.2rem;transition:all .3s ease;}
+  .footer__redes a:hover{color:var(--amarillo);}
+  .footer__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;margin-bottom:2rem;}
+  .footer__col-title{font-weight:800;font-size:1.05rem;color:var(--blanco);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;}
+  .footer__col-title .raya{width:4px;height:20px;background:var(--amarillo);border-radius:2px;}
+  .footer__lista{list-style:none;}
+  .footer__lista li{margin-bottom:0.6rem;}
+  .footer__lista a{color:#94a3b8;text-decoration:none;font-size:0.95rem;}
+  .footer__lista a:hover{color:var(--amarillo);text-decoration:underline;}
+  .footer__contacto p{color:#cbd5e1;font-size:0.95rem;margin-bottom:0.4rem;display:flex;align-items:center;gap:0.6rem;}
+  .footer__contacto a{color:var(--amarillo);text-decoration:none;font-weight:700;}
+  .footer__divisor{border-top:1px solid rgba(255,255,255,0.1);margin:2rem 0;padding-top:1.5rem;text-align:center;font-size:0.85rem;color:#94a3b8;}
+  /* Admin overlay */
+  .admin-overlay{position:fixed;inset:0;background:rgba(11,37,69,.55);z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;}
+  .admin-card{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radius);padding:2.5rem 2rem;width:100%;max-width:400px;box-shadow:var(--sombra-fuerte);position:relative;}
+  .admin-card h2{text-align:center;color:var(--azul-profundo);margin-bottom:1.75rem;font-size:1.6rem;font-weight:900;}
+  .campo{margin-bottom:1.25rem;}
+  .campo label{display:block;font-size:.9rem;font-weight:700;color:var(--azul-profundo);margin-bottom:.45rem;}
+  .campo input,.campo textarea,.campo select{width:100%;padding:.7rem .9rem;border:1px solid var(--borde);border-radius:6px;font-size:1rem;font-family:inherit;}
+  .campo input:focus,.campo textarea:focus,.campo select:focus{outline:none;border-color:var(--azul-mar);}
+  .campo textarea{min-height:130px;}
+  .campo-check{display:flex;align-items:center;gap:.6rem;font-size:.95rem;}
+  .ayuda{font-size:.82rem;color:#64748b;display:block;margin-top:.35rem;}
+  .archivo-actual{margin-top:.5rem;font-size:.85rem;color:#64748b;word-break:break-all;}
+  .archivo-actual a{color:var(--azul-mar);}
+  .botones-form{display:flex;gap:.75rem;margin-top:1.75rem;flex-wrap:wrap;}
+  .btn-primario{background:var(--amarillo);color:var(--azul-profundo);padding:.55rem 1.1rem;border-radius:6px;font-weight:800;font-size:.95rem;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;}
+  .btn-primario:hover{background:var(--amarillo-oscuro);color:var(--blanco);text-decoration:none;}
+  .btn-guardar{background:var(--azul-profundo);color:#fff;padding:.7rem 1.4rem;border-radius:6px;font-weight:800;font-size:1rem;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;}
+  .btn-guardar:hover{background:var(--azul-fuerte);text-decoration:none;}
+  .btn-guardar:disabled{opacity:.65;cursor:not-allowed;}
+  .btn-texto{background:transparent;color:var(--azul-mar);font-weight:600;font-size:.9rem;border:none;cursor:pointer;text-decoration:underline;}
+  .btn-texto:hover{color:var(--amarillo-oscuro);}
+  .btn-borrar{background:var(--peligro);color:#fff;padding:.7rem 1.4rem;border-radius:6px;font-weight:700;border:none;cursor:pointer;}
+  .btn-borrar:hover{background:#b91c1c;text-decoration:none;}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;}
+  table{width:100%;border-collapse:collapse;}
+  th,td{padding:.9rem 1rem;text-align:left;border-bottom:1px solid var(--borde);}
+  th{background:var(--azul-suave);color:var(--azul-profundo);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:var(--azul-claro);}
+  .estado{font-size:.8rem;font-weight:800;padding:.2rem .6rem;border-radius:12px;display:inline-block;text-transform:uppercase;}
+  .estado--activo{background:#dcfce7;color:#166534;}
+  .estado--inactivo{background:#fee2e2;color:#991b1b;}
+  .acciones-tabla{display:flex;gap:.5rem;flex-wrap:wrap;}
+  .btn-editar{background:var(--azul-mar);color:#fff;padding:.4rem .75rem;border-radius:6px;font-size:.85rem;font-weight:700;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;}
+  .btn-editar:hover{background:var(--azul-fuerte);text-decoration:none;}
+  .fila-dos{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+  @media(max-width:640px){
+    .navbar{flex-direction:column;align-items:stretch;gap:.75rem;}
+    .navbar__marca{margin-right:0;justify-content:center;}
+    .navbar__enlaces{margin-left:0;justify-content:center;gap:1.2rem;flex-wrap:wrap;}
+    .fila-dos{grid-template-columns:1fr;}
+    .hero__acciones{flex-direction:column;align-items:center;}
+    .btn{width:100%;text-align:center;max-width:260px;}
+    .seccion-numerada{flex-direction:column;text-align:center;gap:2rem;}
+    .footer__top{flex-direction:column;align-items:center;text-align:center;gap:1.5rem;}
+    .footer__redes{justify-content:center;}
+    .grid-noticias{grid-template-columns:1fr;}
+    .estadisticas{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= SITIO PÚBLICO ================= -->
+<div id="vista-publica">
+  <nav class="navbar">
+    <div class="navbar__marca"><span class="punto"></span>Club Triatlón <strong>Marbella</strong></div>
+    <ul class="navbar__enlaces">
+      <li><a href="#inicio" class="nav-link activo">Inicio</a></li>
+      <li><a href="#club" class="nav-link">El club</a></li>
+      <li><a href="#entrenamientos" class="nav-link">Entrena con nosotros</a></li>
+      <li><a href="#noticias" class="nav-link">Noticias</a></li>
+      <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      <li><a href="#" id="btn-abrir-admin" class="btn-admin">Administrar</a></li>
+    </ul>
+    <a href="https://wa.me/34600000000?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20el%20Club%20Triatl%C3%B3n%20Marbella" target="_blank" class="btn-contacto">Prueba una clase gratis</a>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="hero__contenido">
+      <span class="hero__etiqueta">Club de triatlón · Marbella · Costa del Sol</span>
+      <h1 class="hero__titulo">Aquí nadie cruza <br>la meta solo.</h1>
+      <p class="hero__subtitulo">Escuela desde los 6 años, grupos de adultos y equipo de competición. Entrenamos en Marbella y competimos juntos en toda España.</p>
+      <div class="hero__acciones">
+        <a href="#contacto" class="btn btn--primario nav-link">Prueba una clase gratis</a>
+        <a href="#entrenamientos" class="btn btn--secundario nav-link">Elige tu grupo</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="seccion container">
+    <div class="estadisticas">
+      <div class="stat"><span class="icono">🏊‍♂️</span><span class="stat__numero">2008</span><span class="stat__label">Fundación del club</span></div>
+      <div class="stat"><span class="icono">👥</span><span class="stat__numero">+250</span><span class="stat__label">Socios activos</span></div>
+      <div class="stat"><span class="icono">🏫</span><span class="stat__numero">6+</span><span class="stat__label">Escuela desde los 6 años</span></div>
+      <div class="stat"><span class="icono">🏆</span><span class="stat__numero">Oro</span><span class="stat__label">Sello FETRI</span></div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris" id="club">
+    <div class="container">
+      <div class="seccion-numerada">
+        <div class="seccion-numerada__numero">01</div>
+        <div class="seccion-numerada__contenido">
+          <h2 class="seccion-numerada__titulo">El club</h2>
+          <p class="seccion-numerada__texto">Club Triatlón Marbella nace de la pasión por el triatlón en la Costa del Sol. Un solo equipo donde entrenan, viajan y celebran juntos niños, madres, veteranos y jóvenes que compiten en campeonatos de España.</p>
+          <ul style="list-style:none;color:#475569;line-height:1.8;">
+            <li style="margin-bottom:.5rem;">✔️ Escuela infantil y juvenil</li>
+            <li style="margin-bottom:.5rem;">✔️ Grupos de adultos todos los niveles</li>
+            <li style="margin-bottom:.5rem;">✔️ Entrenadores titulados</li>
+            <li style="margin-bottom:.5rem;">✔️ Competición por equipos</li>
+          </ul>
+          <a href="#entrenamientos" class="btn btn--primario" style="padding:.7rem 1.4rem;font-size:.95rem;">Conoce nuestros grupos</a>
+        </div>
+        <div class="seccion-numerada__imagen"><img src="https://images.unsplash.com/photo-1544717304-23676e7e172e?w=800&q=80" alt="Triatletas Club Marbella"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion container" id="entrenamientos">
+    <div class="seccion-numerada">
+      <div class="seccion-numerada__numero">02</div>
+      <div class="seccion-numerada__contenido">
+        <h2 class="seccion-numerada__titulo">Elige tu camino</h2>
+        <p class="seccion-numerada__texto">Grupos por edad y nivel en Marbella. La primera clase es gratis en todos.</p>
+      </div>
+      <div class="seccion-numerada__imagen"><img src="https://images.unsplash.com/photo-1526525068870-899332cbfbc1?w=800&q=80" alt="Entrenamiento triatlón"></div>
+    </div>
+    <div class="grid-noticias" style="margin-top:3rem;">
+      <article class="tarjeta" style="background:var(--azul-suave);border-color:var(--azul-mar);">
+        <div class="tarjeta__imagen-wrap" style="background:#fff7e6;"><span class="tarjeta__categoria">Escuela</span><img src="https://images.unsplash.com/photo-1571019613442-13b9fec401c6?w=800&q=80" alt="Niños entrenando" class="tarjeta__imagen"></div>
+        <div class="tarjeta__cuerpo"><div class="tarjeta__fecha">Iniciación</div><h3 class="tarjeta__titulo">Escuela de triatlón (6 a 13 años)</h3><p class="tarjeta__resumen">Juegos y multideporte para los más pequeños.</p><div class="tarjeta__pie"><a href="#contacto" class="btn-ver">Más info →</a></div></div>
+      </article>
+      <article class="tarjeta" style="background:var(--azul-suave);border-color:var(--azul-mar);">
+        <div class="tarjeta__imagen-wrap" style="background:#fff7e6;"><span class="tarjeta__categoria">Adultos</span><img src="https://images.unsplash.com/photo-1517839609814-752b0a9a72c2?w=800&q=80" alt="Adultos entrenando" class="tarjeta__imagen"></div>
+        <div class="tarjeta__cuerpo"><div class="tarjeta__fecha">Todos los niveles</div><h3 class="tarjeta__titulo">Grupos de adultos</h3><p class="tarjeta__resumen">Sesiones de mañana y tarde. Planes personalizados.</p><div class="tarjeta__pie"><a href="#contacto" class="btn-ver">Más info →</a></div></div>
+      </article>
+      <article class="tarjeta" style="background:var(--azul-suave);border-color:var(--azul-mar);">
+        <div class="tarjeta__imagen-wrap" style="background:#fff7e6;"><span class="tarjeta__categoria">Rendimiento</span><img src="https://images.unsplash.com/photo-1552022645-c488c2e969f6?w=800&q=80" alt="Competición" class="tarjeta__imagen"></div>
+        <div class="tarjeta__cuerpo"><div class="tarjeta__fecha">Nivel nacional</div><h3 class="tarjeta__titulo">Grupo R · Alto rendimiento</h3><p class="tarjeta__resumen">Para deportistas que compiten a nivel nacional.</p><div class="tarjeta__pie"><a href="#contacto" class="btn-ver">Más info →</a></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris" id="noticias">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+        <h2 class="titulo-seccion" style="margin:0;"><span class="numero">03</span><span class="texto">Últimas noticias</span></h2>
+        <a href="noticias.html" class="btn-todas nav-link">Todas las noticias →</a>
+      </div>
+      <div class="grid-noticias" id="grid-publico"></div>
+    </div>
+  </section>
+
+  <section class="seccion container" id="contacto">
+    <div class="seccion-numerada" style="text-align:center;">
+      <div class="seccion-numerada__numero">04</div>
+      <div class="seccion-numerada__contenido" style="text-align:center;">
+        <h2 class="seccion-numerada__titulo">Contacta con nosotros</h2>
+        <p class="seccion-numerada__texto">Tu primera clase es gratis. Cuéntanos qué te interesa y te decimos qué grupo encaja contigo.</p>
+        <a href="https://wa.me/34600000000?text=Hola,%20quiero%20probar%20una%20clase%20en%20el%20Club%20Triatl%C3%B3n%20Marbella" target="_blank" class="btn btn--primario">Escríbenos por WhatsApp</a>
+      </div>
+      <div class="seccion-numerada__imagen" style="display:none;"><img src="#" alt=""></div>
+    </div>
+    <div style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;margin-top:2rem;">
+      <div style="color:#64748b;"><div style="font-weight:800;color:var(--azul-profundo);margin-bottom:.5rem;">Teléfono</div><div style="font-size:.95rem;">600 00 00 00</div></div>
+      <div style="color:#64748b;"><div style="font-weight:800;color:var(--azul-profundo);margin-bottom:.5rem;">Email</div><div style="font-size:.95rem;">info@clubtriatlonmarbella.es</div></div>
+      <div style="color:#64748b;"><div style="font-weight:800;color:var(--azul-profundo);margin-bottom:.5rem;">Sede</div><div style="font-size:.95rem;">Marbella, Málaga, España</div></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__marca"><span class="punto"></span>Club Triatlón <strong>Marbella</strong></div>
+          <p class="footer__descripcion">Club deportivo dedicado al triatlón en Marbella y la Costa del Sol. Escuela para niños y jóvenes, grupos de adultos y equipo de competición.</p>
+          <div class="footer__redes"><a href="#" title="Facebook">f</a><a href="#" title="Instagram">📷</a><a href="#" title="TikTok">🎵</a></div>
+        </div>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>El club</div>
+          <ul class="footer__lista"><li><a href="#club" class="nav-link">Quiénes somos</a></li><li><a href="#entrenamientos" class="nav-link">Grupos y horarios</a></li><li><a href="#noticias" class="nav-link">Noticias</a></li><li><a href="#" id="btn-abrir-admin3" class="nav-link">Administración</a></li></ul>
+        </div>
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>Entrena con nosotros</div>
+          <ul class="footer__lista"><li><a href="#entrenamientos" class="nav-link">Escuela (6-13 años)</a></li><li><a href="#entrenamientos" class="nav-link">Grupos adultos</a></li><li><a href="#entrenamientos" class="nav-link">Alto rendimiento</a></li><li><a href="#contacto" class="nav-link">Clase de prueba gratis</a></li></ul>
+        </div>
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>Contacto</div>
+          <div class="footer__contacto"><p>📞 <a href="tel:+34600000000">600 00 00 00</a></p><p>✉️ <a href="mailto:info@clubtriatlonmarbella.es">info@clubtriatlonmarbella.es</a></p><p>📍 Marbella, Málaga</p></div>
+        </div>
+      </div>
+      <div class="footer__divisor">&copy; 2026 Club Triatlón Marbella. Demo funcional sin servidor.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ================= PANEL ADMIN (overlay) ================= -->
+<div class="admin-overlay" id="overlay-admin">
+  <div class="admin-card">
+    <div id="admin-contenido"></div>
+    <button id="btn-cerrar-admin" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.5rem;color:#94a3b8;cursor:pointer;">×</button>
+  </div>
+</div>
+
+<script>
+/* ============ DEMO CLUB TRIATLÓN MARBELLA (localStorage) ============ */
+const STORAGE_KEY = 'ctm_noticias_demo';
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'triatlon2026';
+
+let noticias = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+  {
+    id: 1, titulo: 'Nueva temporada de entrenamientos 2026',
+    resumen: 'Abiertas las inscripciones para los grupos de iniciación y competición.',
+    contenido: 'Arranca la nueva temporada con entrenamientos en natación, ciclismo y carrera a pie. Grupos para todos los niveles.',
+    enlace_url: null, archivo_pdf: null, imagen_url: null,
+    activo: 1, destacado: 1,
+    creado_en: new Date().toISOString(), actualizado_en: null
+  },
+  {
+    id: 2, titulo: 'Triatlón popular de Marbella',
+    resumen: 'Inscripciones abiertas para la prueba popular del próximo mes de julio.',
+    contenido: 'Únete al triatlón popular de Marbella. Distancias accesibles y ambiente inmejorable junto al mar.',
+    enlace_url: 'https://example.com/inscripciones', archivo_pdf: null, imagen_url: null,
+    activo: 1, destacado: 0,
+    creado_en: new Date(Date.now()-86400000).toISOString(), actualizado_en: null
+  }
+];
+
+function guardar(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(noticias)); }
+function siguienteId(){ return noticias.length ? Math.max(...noticias.map(n=>n.id))+1 : 1; }
+function formatearFecha(iso){ if(!iso)return''; const d=new Date(iso); return d.toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'}); }
+function esc(t){ if(t==null)return''; const d=document.createElement('div'); d.textContent=t; return d.innerHTML; }
+
+function renderTarjeta(n, detalle = true) {
+  const tags = [];
+  if(n.destacado) tags.push('<span class="tag">Destacado</span>');
+  if(n.archivo_pdf) tags.push('<span class="tag tag--pdf">PDF adjunto</span>');
+  const img = n.imagen_url ? `<img src="${esc(n.imagen_url)}" alt="${esc(n.titulo)}" class="tarjeta__imagen">` :
+    `<div class="tarjeta__imagen" style="background:var(--azul-claro);display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:.9rem;">Sin imagen</div>`;
+  const link = detalle ? `noticia.html?id=${n.id}` : `#detalle-${n.id}`;
+  return `<article class="tarjeta">
+    ${img}
+    <div class="tarjeta__cuerpo">
+      <div class="tags">${tags.join('')}</div>
+      <div class="tarjeta__fecha">${formatearFecha(n.creado_en)}</div>
+      <h3 class="tarjeta__titulo">${esc(n.titulo)}</h3>
+      <p class="tarjeta__resumen">${esc(n.resumen||'')}</p>
+      <div class="tarjeta__pie"><a href="${link}" class="btn-ver">Leer más →</a></div>
+    </div>
+  </article>`;
+}
+
+function cargarPublico(){
+  const grid=document.getElementById('grid-publico');
+  if(!grid) return;
+  const activas=noticias.filter(n=>n.activo).sort((a,b)=>(b.destacado||0)-(a.destacado||0)||new Date(b.creado_en)-new Date(a.creado_en)).slice(0,3);
+  if(!activas.length){grid.innerHTML='<p class="vacio">Aún no hay noticias publicadas.</p>';return;}
+  grid.innerHTML=activas.map(n=>renderTarjeta(n,false)).join('');
+  activas.forEach(n=>{
+    const a=grid.querySelector(`a[href="noticia.html?id=${n.id}"]`);
+    if(a) a.onclick=(e)=>{e.preventDefault();abrirDetalle(n.id);};
+  });
+}
+
+function abrirDetalle(id){
+  const n=noticias.find(x=>x.id==id); if(!n)return;
+  document.getElementById('detalle-titulo').textContent=n.titulo;
+  document.getElementById('meta').innerHTML=`<span>${formatearFecha(n.creado_en)}</span>${n.actualizado_en?`<span>Actualizado: ${formatearFecha(n.actualizado_en)}</span>`:''}`;
+  const img=document.getElementById('detalle-imagen');
+  if(n.imagen_url){img.src=n.imagen_url;img.style.display='block';}else{img.style.display='none';}
+  document.getElementById('detalle-contenido').innerHTML=n.contenido?n.contenido.split('\n').map(p=>`<p>${esc(p)}</p>`).join(''):'<p>Sin contenido.</p>';
+  let botones='';
+  if(n.enlace_url) botones+=`<a href="${esc(n.enlace_url)}" target="_blank" rel="noopener" class="btn-enlace">▶ Ver enlace externo</a>`;
+  if(n.archivo_pdf) botones+=`<a href="${esc(n.archivo_pdf)}" download class="btn-pdf">⬇ Descargar PDF</a>`;
+  document.getElementById('detalle-acciones').innerHTML=botones;
+  document.getElementById('vista-publica').style.display='none';
+  document.getElementById('detalle').style.display='block';
+  window.scrollTo(0,0);
+}
+function volverPublico(){
+  document.getElementById('detalle').style.display='none';
+  document.getElementById('vista-publica').style.display='block';
+  cargarPublico();
+}
+
+/* ============ ADMIN ============ */
+let sesion=false;
+const overlay=document.getElementById('overlay-admin');
+const adminContenido=document.getElementById('admin-contenido');
+const btnCerrarAdmin=document.getElementById('btn-cerrar-admin');
+
+function abrirAdmin(){
+  overlay.style.display='flex';
+  if(sesion) mostrarPanel(); else mostrarLogin();
+}
+function cerrarAdmin(){ overlay.style.display='none'; sesion=false; adminContenido.innerHTML=''; }
+document.querySelectorAll('#btn-abrir-admin,#btn-abrir-admin3').forEach(b=>b.onclick=e=>{e.preventDefault();abrirAdmin();});
+btnCerrarAdmin.onclick=cerrarAdmin;
+overlay.onclick=e=>{ if(e.target===overlay) cerrarAdmin(); };
+
+function mostrarLogin(){
+  adminContenido.innerHTML=`
+    <h2>Acceso al panel</h2>
+    <div id="msg-admin" style="padding:.75rem 1rem;border-radius:6px;font-size:.9rem;display:none;margin-bottom:1rem;"></div>
+    <form id="form-login-demo">
+      <div class="campo"><label>Usuario</label><input type="text" id="u" placeholder="admin" required></div>
+      <div class="campo"><label>Contraseña</label><input type="password" id="p" placeholder="••••••••" required></div>
+      <button type="submit" class="btn-primario">Iniciar sesión</button>
+    </form>
+    <p style="margin-top:1rem;font-size:.8rem;color:#64748b;text-align:center;">admin / triatlon2026</p>
+  `;
+  document.getElementById('form-login-demo').onsubmit=e=>{
+    e.preventDefault();
+    const u=document.getElementById('u').value,p=document.getElementById('p').value;
+    if(u===ADMIN_USER&&p===ADMIN_PASS){sesion=true;mostrarPanel();}
+    else{const m=document.getElementById('msg-admin');m.textContent='Credenciales incorrectas';m.style.background='#fef2f2';m.style.color='#991b1b';m.style.border='1px solid #fecaca';m.style.display='block';}
+  };
+}
+
+function mostrarPanel(){
+  adminContenido.innerHTML=`
+    <h2>Gestión de noticias</h2>
+    <div class="toolbar"><button class="btn-primario" id="btn-nueva">+ Añadir noticia</button></div>
+    <div id="msg-panel" style="padding:.75rem 1rem;border-radius:6px;font-size:.9rem;display:none;margin-bottom:1rem;"></div>
+    <div class="tabla-wrap"><table><thead><tr><th style="width:40px;">#</th><th>Título</th><th style="width:200px;">Enlace</th><th style="width:140px;">PDF</th><th style="width:110px;">Estado</th><th style="width:160px;">Acciones</th></tr></thead><tbody id="tbody-admin"></tbody></table></div>
+  `;
+  document.getElementById('btn-nueva').onclick=()=>mostrarForm();
+  renderPanel();
+}
+
+function renderPanel(){
+  const tbody=document.getElementById('tbody-admin');
+  if(!noticias.length){tbody.innerHTML='<tr><td colspan="6" class="vacio" style="text-align:center;padding:2rem;">No hay noticias.</td></tr>';return;}
+  tbody.innerHTML=noticias.map(n=>`
+    <tr>
+      <td>${n.id}</td><td><strong>${esc(n.titulo)}</strong></td>
+      <td>${n.enlace_url?`<a href="${esc(n.enlace_url)}" target="_blank" style="font-size:.85rem;color:var(--azul-mar);">Ver</a>`:'—'}</td>
+      <td>${n.archivo_pdf?`<a href="${esc(n.archivo_pdf)}" target="_blank" style="font-size:.85rem;color:var(--azul-mar);">Abrir</a>`:'—'}</td>
+      <td><span class="estado ${n.activo?'estado--activo':'estado--inactivo'}">${n.activo?'Publicada':'Oculta'}</span></td>
+      <td class="acciones-tabla">
+        <button class="btn-editar" onclick="mostrarForm(${n.id})">Editar</button>
+        <button class="btn-borrar" onclick="eliminar(${n.id})">Eliminar</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function eliminar(id){
+  if(!confirm('¿Eliminar esta noticia?'))return;
+  noticias=noticias.filter(n=>n.id!==id);guardar();renderPanel();
+}
+
+function mostrarForm(id=null){
+  const n=id?noticias.find(x=>x.id==id):null;
+  const esEdicion=!!n;
+  adminContenido.innerHTML=`
+    <h2>${esEdicion?'Editar noticia':'Nueva noticia'}</h2>
+    <div id="msg-form" style="padding:.75rem 1rem;border-radius:6px;font-size:.9rem;display:none;margin-bottom:1rem;"></div>
+    <form id="form-noticia-demo" style="padding:0;border:none;box-shadow:none;">
+      <input type="hidden" id="f-id" value="${n?n.id:''}">
+      <div class="fila-dos">
+        <div class="campo"><label>Título *</label><input type="text" id="f-titulo" value="${esc(n?n.titulo:'')}" required maxlength="200"></div>
+        <div class="campo"><label>Estado</label><select id="f-activo"><option value="1" ${n&&n.activo?'selected':''}>Publicada</option><option value="0" ${n&&!n.activo?'selected':''}>Oculta</option></select></div>
+      </div>
+      <div class="campo"><label>Resumen</label><input type="text" id="f-resumen" value="${esc(n?n.resumen:'')}" maxlength="300"></div>
+      <div class="campo"><label>Contenido</label><textarea id="f-contenido">${esc(n?n.contenido:'')}</textarea></div>
+      <div class="fila-dos">
+        <div class="campo"><label>Enlace externo (opcional)</label><input type="url" id="f-enlace" value="${esc(n?n.enlace_url:'')}" placeholder="https://ejemplo.com"><span class="ayuda">Se muestra un botón en la noticia.</span></div>
+        <div class="campo"><label>Destacado</label><div class="campo-check"><input type="checkbox" id="f-destacado" ${n&&n.destacado?'checked':''}><label for="f-destacado" style="margin:0;font-weight:600;">Mostrar como destacada</label></div></div>
+      </div>
+      <div class="campo"><label>Imagen de portada</label><input type="file" id="f-imagen" accept="image/*"><div id="prev-img" class="archivo-actual" style="display:none;"></div></div>
+      <div class="campo"><label>Documento PDF</label><input type="file" id="f-pdf" accept=".pdf"><div id="prev-pdf" class="archivo-actual" style="display:none;"></div><span class="ayuda">Se almacena como archivo adjunto descargable.</span></div>
+      ${n?`<p style="margin-top:1rem;color:#64748b;font-size:.85rem;">PDF actual: ${n.archivo_pdf?`<a href="${esc(n.archivo_pdf)}" target="_blank">${esc(n.archivo_pdf)}</a>`:'ninguno'}</p>`:''}
+      <div class="botones-form">
+        <button type="button" class="btn-texto" onclick="${esEdicion?'mostrarPanel()':'cerrarAdmin()'}">Cancelar</button>
+        <button type="submit" class="btn-guardar" id="btn-guardar-demo">Guardar noticia</button>
+        ${esEdicion?`<button type="button" class="btn-borrar" onclick="eliminar(${n.id})">Eliminar</button>`:''}
+      </div>
+    </form>
+    <p style="margin-top:1rem;font-size:.8rem;color:#64748b;text-align:center;">Demo: los datos se guardan en el navegador (localStorage) y se borran al limpiar el historial.</p>
+  `;
+
+  const form=document.getElementById('form-noticia-demo');
+  const fimg=document.getElementById('f-imagen'), fpdf=document.getElementById('f-pdf');
+  const prevImg=document.getElementById('prev-img'), prevPdf=document.getElementById('prev-pdf');
+
+  function leerArchivo(file){ return new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(file); }); }
+
+  fimg.onchange=async()=>{
+    const file=fimg.files[0]; if(!file)return;
+    const url=await leerArchivo(file);
+    prevImg.style.display='block'; prevImg.innerHTML=`<img src="${url}" style="max-width:160px;max-height:160px;border:1px solid var(--borde);border-radius:6px;margin-top:.5rem;display:block;">`;
+  };
+  fpdf.onchange=async()=>{
+    const file=fpdf.files[0]; if(!file)return;
+    const url=await leerArchivo(file);
+    prevPdf.style.display='block'; prevPdf.innerHTML=`PDF listo para adjuntar: <strong>${esc(file.name)}</strong>`;
+    fpdf._dataUrl=url;
+  };
+
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const btn=document.getElementById('btn-guardar-demo');
+    btn.disabled=true;btn.textContent='Guardando...';
+    setTimeout(()=>{
+      const noticia={
+        id: esEdicion?parseInt(document.getElementById('f-id').value):siguienteId(),
+        titulo:document.getElementById('f-titulo').value.trim(),
+        resumen:document.getElementById('f-resumen').value.trim(),
+        contenido:document.getElementById('f-contenido').value,
+        enlace_url:document.getElementById('f-enlace').value.trim()||null,
+        archivo_pdf: fpdf._dataUrl || (n?n.archivo_pdf:null),
+        imagen_url: fimg.files[0]? null : (n?n.imagen_url:null),
+        activo:document.getElementById('f-activo').value==='1'?1:0,
+        destacado:document.getElementById('f-destacado').checked?1:0,
+        creado_en: n?n.creado_en:new Date().toISOString(),
+        actualizado_en:new Date().toISOString()
+      };
+      (async()=>{
+        if(fimg.files[0]){ noticia.imagen_url=await leerArchivo(fimg.files[0]); }
+        if(esEdicion){ const i=noticias.findIndex(x=>x.id===noticia.id); noticias[i]=noticia; }
+        else{ noticias.unshift(noticia); }
+        guardar();
+        btn.disabled=false;btn.textContent='Guardar noticia';
+        if(esEdicion){ mostrarPanel(); } else { cerrarAdmin(); cargarPublico(); }
+      })();
+    },400);
+  };
+}
+
+/* navegación pública */
+document.querySelectorAll('.nav-link').forEach(a=>{
+  a.onclick=e=>{
+    const href=a.getAttribute('href');
+    if(href==='#inicio'){e.preventDefault();volverPublico();}
+    else if(href==='#noticias'){e.preventDefault();document.getElementById('detalle').style.display='none';document.getElementById('vista-publica').style.display='block';cargarPublico();window.scrollTo(0,0);}
+    else if(href==='#club' || href==='#entrenamientos' || href==='#contacto'){e.preventDefault();document.getElementById('detalle').style.display='none';document.getElementById('vista-publica').style.display='block';window.scrollTo(0,0);}
+  };
+});
+
+// detalle HTML inyectado
+if(!document.getElementById('detalle')){
+  const det=document.createElement('article');
+  det.className='noticia-detalle container';
+  det.id='detalle';
+  det.style.display='none';
+  det.innerHTML=`
+    <a href="#noticias" class="noticia-detalle__volver nav-link">← Volver a las noticias</a>
+    <div class="noticia-detalle__meta" id="meta"></div>
+    <h1 class="noticia-detalle__titulo" id="detalle-titulo"></h1>
+    <img id="detalle-imagen" alt="" class="noticia-detalle__imagen" style="display:none;">
+    <div class="noticia-detalle__contenido" id="detalle-contenido"></div>
+    <div class="noticia-detalle__acciones" id="detalle-acciones"></div>
+  `;
+  document.getElementById('vista-publica').parentNode.insertBefore(det, document.getElementById('vista-publica').nextSibling);
+}
+
+cargarPublico();
+</script>
+</body>
+</html>

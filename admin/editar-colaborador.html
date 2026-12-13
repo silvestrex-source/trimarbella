@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar colaborador | Club Serman Triatlón Marbella</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="admin-nav">
+    <div class="admin-nav__marca">
+      <span class="punto"></span>
+      Club Serman Triatlón <strong>Marbella</strong> — Administración
+    </div>
+    <div class="admin-nav__acciones">
+      <span id="usuario-logueado" style="color:var(--blanco); font-weight:600; font-size:0.9rem;"></span>
+      <button id="btn-salir" class="btn-salir">Cerrar sesión</button>
+      <a href="panel.html" class="btn-salir" style="background:transparent; border:none; color:#93c5fd; padding:0;">← Volver al listado</a>
+    </div>
+  </nav>
+
+  <div class="admin-container">
+    <h1 class="titulo-pagina"><span class="raya"></span><span id="titulo-form">Nuevo colaborador</span></h1>
+
+    <div id="msg" class="msg msg--error" style="display:none;"></div>
+
+    <form id="form-colaborador" class="form-card">
+      <input type="hidden" id="colaborador-id" name="id">
+
+      <div class="campo">
+        <label for="nombre">Nombre *</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej. Entreolivos, Eacis, Ayuntamiento Marbella..." required maxlength="150">
+      </div>
+
+      <div class="campo">
+        <label for="url">URL web (opcional)</label>
+        <input type="url" id="url" name="url" placeholder="https://www.ejemplo.com">
+        <span class="ayuda">Si se añade, el logo enlazará a esta web.</span>
+      </div>
+
+      <div class="fila-dos">
+        <div class="campo">
+          <label for="orden">Orden de visualización</label>
+          <input type="number" id="orden" name="orden" value="0" min="0" step="1">
+          <span class="ayuda">Los colaboradores se ordenan de menor a mayor.</span>
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="activo">
+            <option value="1" selected>Activo (visible)</option>
+            <option value="0">Inactivo (oculto)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="imagen">Logo (JPG, PNG, WEBP) - Recomendado: fondo transparente</label>
+        <input type="file" id="imagen" name="imagen" accept=".jpg,.jpeg,.png,.webp">
+        <div id="vista-previa" class="archivo-actual" style="display:none;"></div>
+        <span class="ayuda">Opcional. Si no subes logo, se mostrará solo el nombre.</span>
+      </div>
+
+      <div class="botones-form">
+        <a href="panel.html" class="btn-texto">Cancelar</a>
+        <button type="submit" class="btn-guardar" id="btn-guardar">Guardar colaborador</button>
+        <button type="button" id="btn-borrar" style="background:var(--peligro); color:#fff; padding:0.7rem 1.4rem; border-radius:6px; font-weight:700; border:none; cursor:pointer; display:none;">Eliminar colaborador</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

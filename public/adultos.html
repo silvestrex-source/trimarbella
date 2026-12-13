@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Grupos de adultos del Club Serman Triatlón Marbella - Todos los niveles, horarios flexibles, primera clase gratis.">
+  <title>Adultos | Club Serman Triatlón Marbella</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar__marca">
+      <span class="punto"></span>
+      Club Serman Triatlón <strong>Marbella</strong>
+    </div>
+    <ul class="navbar__enlaces">
+      <li><a href="index.html" class="nav-link">Inicio</a></li>
+      <li><a href="escuela.html" class="nav-link">La Escuela</a></li>
+      <li><a href="adultos.html" class="nav-link activo">Adultos</a></li>
+      <li><a href="galeria.html" class="nav-link">Galería</a></li>
+      <li><a href="noticias.html" class="nav-link">Noticias</a></li>
+      <li><a href="inscribete.html" class="nav-link">Inscríbete</a></li>
+      <li><a href="admin/" class="btn-admin">Administrar</a></li>
+    </ul>
+    <a href="https://wa.me/34655853395?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20Grupos%20Adultos%20Club%20Serman%20Triatl%C3%B3n%20Marbella" target="_blank" class="btn-contacto">Prueba una clase gratis</a>
+  </nav>
+
+  <header class="hero" style="padding: 4rem 1.5rem 3.5rem;">
+    <div class="hero__contenido" style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <span class="hero__etiqueta">Grupos adultos · Todos los niveles · Marbella</span>
+      <h1 class="hero__titulo" style="font-size: clamp(2rem, 5vw, 3.5rem);">Tu ritmo.<br>Tu nivel.<br>Tu tribu.</h1>
+      <p class="hero__subtitulo" style="max-width: 700px; margin: 0 auto 2rem;">
+        Grupos de triatlón para adultos en Marbella. Desde cero hasta competición.
+        Horarios de mañana y tarde. Planes personalizados. Vienes a las sesiones que te encajen.
+        La primera clase es gratis.
+      </p>
+      <div class="hero__acciones">
+        <a href="inscribete.html" class="btn btn--primario">Apúntate Ya!</a>
+        <a href="https://wa.me/34655853395?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20Grupos%20Adultos" target="_blank" class="btn btn--secundario">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="seccion container">
+    <div class="seccion-numerada" style="margin-bottom: 3rem;">
+      <div class="seccion-numerada__numero">01</div>
+      <div class="seccion-numerada__contenido">
+        <h2 class="seccion-numerada__titulo">Cómo funcionan nuestros grupos</h2>
+        <p class="seccion-numerada__texto">
+          En el <strong>Club Serman Triatlón Marbella</strong> sabemos que cada adulto tiene su vida: trabajo, familia, horarios.
+          Por eso nuestro sistema es <strong>flexible y sin presión</strong>:
+        </p>
+        <ul style="list-style:none; color:#475569; line-height:2; margin-top:1rem;">
+          <li>✔️ <strong>Primera clase gratis</strong> y sin compromiso</li>
+          <li>✔️ <strong>Horarios mañana y tarde</strong> (eliges los días que vienes)</li>
+          <li>✔️ <strong>Planes personalizados</strong> según tu nivel y objetivos</li>
+          <li>✔️ <strong>Entrenadores titulados</strong> en cada sesión</li>
+          <li>✔️ <strong>Natación, ciclismo y carrera</strong> en cada semana</li>
+          <li>✔️ <strong>Ambiente de equipo</strong>: quedadas, viajes, competiciones juntos</li>
+          <li>✔️ <strong>App de seguimiento</strong> con entrenamientos y métricas</li>
+        </ul>
+        <p class="seccion-numerada__texto" style="margin-top:1rem;">
+          No hace falta ir a todas las sesiones. Vienes a las que puedes, y el entrenador adapta tu plan.
+          Muchos empiezan de cero y acaban haciendo su primer triatlón. Otros vienen a mejorar marca.
+          <strong>Todos caben.</strong>
+        </p>
+      </div>
+      <div class="seccion-numerada__imagen">
+        <img src="https://images.unsplash.com/photo-1517839609814-752b0a9a72c2?w=800&q=80" alt="Adultos entrenando triatlón">
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris container">
+    <h2 class="titulo-seccion" style="text-align:center; margin-bottom:2rem;"><span class="numero">02</span><span class="texto">Elige tu grupo</span></h2>
+    <div class="grid-noticias" id="grid-adultos">
+      <!-- Se inyectan los grupos desde JS -->
+    </div>
+  </section>
+
+  <section class="seccion container" style="text-align:center;">
+    <h2 class="titulo-seccion" style="margin-bottom:1.5rem;"><span class="numero">03</span><span class="texto">Horarios semanales</span></h2>
+    <div style="max-width: 800px; margin: 0 auto; overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radius); overflow:hidden; box-shadow:var(--sombra);">
+        <thead>
+          <tr style="background:var(--azul-suave); border-bottom:2px solid var(--borde);">
+            <th style="padding:1rem; text-align:left; color:var(--azul-profundo); font-weight:800;">Día</th>
+            <th style="padding:1rem; text-align:left; color:var(--azul-profundo); font-weight:800;">Mañana</th>
+            <th style="padding:1rem; text-align:left; color:var(--azul-profundo); font-weight:800;">Tarde</th>
+            <th style="padding:1rem; text-align:left; color:var(--azul-profundo); font-weight:800;">Lugar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--borde);">
+            <td style="padding:1rem; font-weight:700; color:var(--azul-profundo);">Lunes</td>
+            <td style="padding:1rem; color:#475569;">—</td>
+            <td style="padding:1rem; color:#475569;">🏊‍♂️ Natación técnica 19:30–20:30</td>
+            <td style="padding:1rem; color:#475569;">Piscina Municipal</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--borde); background:var(--azul-suave);">
+            <td style="padding:1rem; font-weight:700; color:var(--azul-profundo);">Martes</td>
+            <td style="padding:1rem; color:#475569;">🏃‍♂️ Carrera 07:00–08:00</td>
+            <td style="padding:1rem; color:#475569;">🚴‍♂️ Ciclismo 19:00–20:30</td>
+            <td style="padding:1rem; color:#475569;">Pista Atletismo / Parque Nagüeles</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--borde);">
+            <td style="padding:1rem; font-weight:700; color:var(--azul-profundo);">Miércoles</td>
+            <td style="padding:1rem; color:#475569;">—</td>
+            <td style="padding:1rem; color:#475569;">🏊‍♂️ Natación series 19:30–20:30</td>
+            <td style="padding:1rem; color:#475569;">Piscina Municipal</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--borde); background:var(--azul-suave);">
+            <td style="padding:1rem; font-weight:700; color:var(--azul-profundo);">Jueves</td>
+            <td style="padding:1rem; color:#475569;">🏃‍♂️ Carrera 07:00–08:00</td>
+            <td style="padding:1rem; color:#475569;">🏃‍♂️ Técnica carrera 19:00–20:15</td>
+            <td style="padding:1rem; color:#475569;">Pista Atletismo</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--borde);">
+            <td style="padding:1rem; font-weight:700; color:var(--azul-profundo);">Viernes</td>
+            <td style="padding:1rem; color:#475569;">—</td>
+            <td style="padding:1rem; color:#475569;">🏊‍♂️ Aguas abiertas 18:30–19:30 (verano)</td>
+            <td style="padding:1rem; color:#475569;">Playa La Salida</td>
+          </tr>
+          <tr style="background:var(--azul-suave);">
+            <td style="padding:1rem; font-weight:700; color:var(--azul-profundo);">Sábado</td>
+            <td style="padding:1rem; color:#475569;" colspan="2">🚴‍♂️ Salida larga ciclismo 08:00–11:00 (quincenal)</td>
+            <td style="padding:1rem; color:#475569;">Rutas Costa del Sol</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="color:#64748b; font-size:0.85rem; margin-top:1rem; text-align:left;"><em>Horarios orientativos. Confirmar al inscribirse. Sesiones de refuerzo y tecnificación según demanda.</em></p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris container">
+    <div class="seccion-numerada" style="flex-direction: column; text-align: center; gap: 2rem;">
+      <div class="seccion-numerada__numero">04</div>
+      <div class="seccion-numerada__contenido">
+        <h2 class="seccion-numerada__titulo">¿Competiciones? ¡Por supuesto!</h2>
+        <p class="seccion-numerada__texto">
+          Muchos de nuestros adultos empiezan "solo para ponerme en forma" y acaban enganchados a la competición.
+          El club organiza viajes a triatlones por toda España: Marbella, Fuengirola, Málaga, Cádiz, Valencia, Madrid...
+        </p>
+        <p class="seccion-numerada__texto">
+          Si quieres competir, el entrenador te prepara un plan específico. Si no, entrenas igual de bien con el grupo.
+          <strong>Tú marcas el objetivo.</strong>
+        </p>
+        <a href="inscribete.html" class="btn btn--primario" style="padding:0.85rem 1.75rem; font-size:1rem; margin-top:1rem;">Quiero probar gratis</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion container" style="text-align:center;">
+    <h2 class="titulo-seccion" style="margin-bottom:1.5rem;"><span class="numero">05</span><span class="texto">Testimonios</span></h2>
+    <div class="grid-noticias" style="max-width: 900px; margin: 0 auto;">
+      <article class="tarjeta" style="background:var(--azul-suave); border-color:var(--azul-mar); text-align:center;">
+        <div class="tarjeta__cuerpo" style="padding:2rem;">
+          <p class="tarjeta__resumen" style="font-size:1.1rem; font-style:italic; color:#334155; margin-bottom:1rem;">"Empecé con 42 años sin saber nadar bien. A los 8 meses hice mi primer Sprint. El ambiente es increíble, no parece un club, parece una familia."</p>
+          <div class="tarjeta__pie" style="border:none; padding-top:0; justify-content:center;">
+            <strong style="color:var(--azul-profundo);">— María G., grupo Iniciación</strong>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" style="background:var(--azul-suave); border-color:var(--azul-mar); text-align:center;">
+        <div class="tarjeta__cuerpo" style="padding:2rem;">
+          <p class="tarjeta__resumen" style="font-size:1.1rem; font-style:italic; color:#334155; margin-bottom:1rem;">"Llevo 3 años en el grupo Rendimiento. El nivel de los entrenadores y la planificación es top. He bajado 20 min en media distancia."</p>
+          <div class="tarjeta__pie" style="border:none; padding-top:0; justify-content:center;">
+            <strong style="color:var(--azul-profundo);">— Carlos R., grupo Rendimiento</strong>
+          </div>
+        </div>
+      </article>
+      <article class="tarjeta" style="background:var(--azul-suave); border-color:var(--azul-mar); text-align:center;">
+        <div class="tarjeta__cuerpo" style="padding:2rem;">
+          <p class="tarjeta__resumen" style="font-size:1.1rem; font-style:italic; color:#334155; margin-bottom:1rem;">"Lo mejor es la flexibilidad. Con turnos de trabajo y niños, solo voy 2 días a la semana y mi plan se adapta. Cero estrés."</p>
+          <div class="tarjeta__pie" style="border:none; padding-top:0; justify-content:center;">
+            <strong style="color:var(--azul-profundo);">— Alberto M., grupo Intermedio</strong>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris container" style="text-align:center;">
+    <h2 class="titulo-seccion" style="margin-bottom:1.5rem;"><span class="numero">06</span><span class="texto">Tu primera clase es gratis</span></h2>
+    <p style="max-width: 600px; margin: 0 auto 2rem; color:#475569;">Ven a entrenar con nosotros, conoce al grupo y al entrenador. Sin compromiso, sin presión.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="inscribete.html" class="btn btn--primario" style="font-size:1.1rem; padding:1rem 2rem;">Quiero probar gratis</a>
+      <a href="https://wa.me/34655853395?text=Hola,%20quiero%20probar%20una%20clase%20en%20Grupos%20Adultos%20Club%20Serman%20Triatl%C3%B3n%20Marbella" target="_blank" class="btn btn--secundario" style="font-size:1.1rem; padding:1rem 2rem;">Escríbenos por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__marca">
+            <span class="punto"></span>
+            Club Serman Triatlón <strong>Marbella</strong>
+          </div>
+          <p class="footer__descripcion">
+            Club deportivo dedicado al triatlón en Marbella y la Costa del Sol desde 2004.
+            Escuela para niños desde 5 años, grupos de adultos y equipo de competición.
+          </p>
+          <div class="footer__redes">
+            <a href="https://www.facebook.com/triatlonmarbella/" target="_blank" rel="noopener" title="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.instagram.com/triatlonmarbella?igsh=MW81dG85ajduNmd2OA==" target="_blank" rel="noopener" title="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>El club</div>
+          <ul class="footer__lista">
+            <li><a href="index.html#quienes-somos">Quiénes somos</a></li>
+            <li><a href="escuela.html">La Escuela</a></li>
+            <li><a href="adultos.html">Adultos</a></li>
+            <li><a href="noticias.html">Noticias</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>Entrena con nosotros</div>
+          <ul class="footer__lista">
+            <li><a href="escuela.html">Escuela (5+ años)</a></li>
+            <li><a href="adultos.html">Grupos adultos</a></li>
+            <li><a href="inscribete.html">Equipo competición</a></li>
+            <li><a href="inscribete.html">Clase de prueba gratis</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>Contacto</div>
+          <div class="footer__contacto">
+            <p>📞 <a href="tel:+34655853395">655 853 395</a></p>
+            <p>✉️ <a href="mailto:info@triatlonmarbella.com">info@triatlonmarbella.com</a></p>
+            <p>📍 Marbella, Málaga</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer__divisor">
+        &copy; 2025 Club Serman Triatlón Marbella. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Datos de los grupos de adultos
+    const gruposAdultos = [
+      {
+        categoria: 'Iniciación',
+        titulo: 'Grupo Iniciación (Desde cero)',
+        descripcion: 'Aprende a nadar estilo libre, montar en bici de carretera y correr sin lesionarte. Base técnica y progresión suave.',
+        detalles: ['Nivel: 0-1 año', '2-3 días/semana', 'Técnica + diversión'],
+        imagen: 'https://images.unsplash.com/photo-1517839609814-752b0a9a72c2?w=800&q=80'
+      },
+      {
+        categoria: 'Intermedio',
+        titulo: 'Grupo Intermedio (Mejora)',
+        descripcion: 'Ya nadas 1.500m+, haces salidas en bici y corres 10k. Entrenamos series, transiciones y ritmo competición.',
+        detalles: ['Nivel: 1-3 años', '3-4 días/semana', 'Series + transiciones'],
+        imagen: 'https://images.unsplash.com/photo-1544717304-23676e7e172e?w=800&q=80'
+      },
+      {
+        categoria: 'Rendimiento',
+        titulo: 'Grupo Rendimiento (Competición)',
+        descripcion: 'Planificación anual, tests de umbral, análisis de vídeo, fisio, nutrición. Para podiums y clasificaciones.',
+        detalles: ['Nivel: 3+ años', '5-6 días/semana', 'Alto rendimiento'],
+        imagen: 'https://images.unsplash.com/photo-1552022645-c488c2e969f6?w=800&q=80'
+      },
+      {
+        categoria: 'Mujeres',
+        titulo: 'Grupo Mujeres Triatlón',
+        descripcion: 'Entrenamiento específico, ambiente seguro y de apoyo. Todas las edades y niveles. Entrenadora titular.',
+        detalles: ['Todos los niveles', '2-3 días/semana', 'Comunidad + técnica'],
+        imagen: 'https://images.unsplash.com/photo-1571019613442-13b9fec401c6?w=800&q=80'
+      }
+    ];
+
+    function renderGrupo(g) {
+      return `
+        <article class="grupo-card">
+          <img src="${g.imagen}" alt="${g.titulo}" class="grupo-card__imagen">
+          <div class="grupo-card__cuerpo">
+            <span class="grupo-card__categoria">${g.categoria}</span>
+            <h3 class="grupo-card__titulo">${g.titulo}</h3>
+            <p class="grupo-card__descripcion">${g.descripcion}</p>
+            <div class="grupo-card__detalles">
+              ${g.detalles.map(d => `<span class="grupo-card__detalle">${d}</span>`).join('')}
+            </div>
+            <div class="grupo-card__pie">
+              <a href="inscribete.html" class="btn-ver">Inscribirse →</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('grid-adultos');
+      if (grid) {
+        grid.innerHTML = gruposAdultos.map(renderGrupo).join('');
+      }
+    });
+  </script>
+</body>
+</html>

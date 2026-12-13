@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar noticia | Club Triatlón Marbella</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="admin-nav">
+    <div class="admin-nav__marca">
+      <span class="punto"></span>
+      Club Triatlón <strong>Marbella</strong> — Administración
+    </div>
+    <div class="admin-nav__acciones">
+      <span id="usuario-logueado" style="color:var(--blanco); font-weight:600; font-size:0.9rem;"></span>
+      <button id="btn-salir" class="btn-salir">Cerrar sesión</button>
+      <a href="panel.html" class="btn-salir" style="background:transparent; border:none; color:#93c5fd; padding:0;">← Volver al listado</a>
+    </div>
+  </nav>
+
+  <div class="admin-container">
+    <h1 class="titulo-pagina"><span class="raya"></span><span id="titulo-form">Nueva noticia</span></h1>
+
+    <div id="msg" class="msg msg--error" style="display:none;"></div>
+
+    <form id="form-noticia" class="form-card">
+      <input type="hidden" id="noticia-id" name="id">
+
+      <div class="fila-dos">
+        <div class="campo">
+          <label for="titulo">Título *</label>
+          <input type="text" id="titulo" name="titulo" placeholder="Ej. Nueva convocatoria de entrenamientos" required maxlength="200">
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="activo">
+            <option value="1" selected>Publicada</option>
+            <option value="0">Borrador / Oculta</option>
+          </select>
+          <span class="ayuda">Las noticias ocultas no se muestran en el sitio público.</span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="resumen">Resumen (breve descripción)</label>
+        <input type="text" id="resumen" name="resumen" placeholder="Se muestra en el listado de noticias" maxlength="300">
+      </div>
+
+      <div class="campo">
+        <label for="contenido">Contenido</label>
+        <textarea id="contenido" name="contenido" placeholder="Escribe aquí la noticia completa…"></textarea>
+      </div>
+
+      <div class="fila-dos">
+        <div class="campo">
+          <label for="enlace_url">Enlace externo (opcional)</label>
+          <input type="url" id="enlace_url" name="enlace_url" placeholder="https://ejemplo.com/inscripciones">
+          <span class="ayuda">Si añades un enlace, se mostrará un botón para visitarlo.</span>
+        </div>
+        <div class="campo">
+          <label for="destacado">Destacado</label>
+          <div class="campo-check">
+            <input type="checkbox" id="destacado" name="destacado" value="1">
+            <label for="destacado" style="margin:0; font-weight:600;">Mostrar como noticia destacada</label>
+          </div>
+          <span class="ayuda">Las destacadas aparecen primero en el listado.</span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="imagen">Imagen de portada (JPG, PNG, WEBP)</label>
+        <input type="file" id="imagen" name="imagen" accept=".jpg,.jpeg,.png,.webp">
+        <div id="vista-previa" class="archivo-actual" style="display:none;"></div>
+      </div>
+
+      <div class="campo">
+        <label for="archivo_pdf">Documento PDF adjunto (opcional)</label>
+        <input type="file" id="archivo_pdf" name="archivo_pdf" accept=".pdf">
+        <div id="pdf-actual" class="archivo-actual" style="display:none;"></div>
+        <span class="ayuda">Se podrá descargar desde la noticia en el sitio público.</span>
+      </div>
+
+      <div class="botones-form">
+        <a href="panel.html" class="btn-texto">Cancelar</a>
+        <button type="submit" class="btn-guardar" id="btn-guardar">Guardar noticia</button>
+        <button type="button" id="btn-borrar" style="background:var(--peligro); color:#fff; padding:0.7rem 1.4rem; border-radius:6px; font-weight:700; border:none; cursor:pointer; display:none;">Eliminar noticia</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

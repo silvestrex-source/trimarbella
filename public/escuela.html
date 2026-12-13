@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="La Escuela del Club Serman Triatlón Marbella - Triatlón para niños desde 5 años. Diversión, valores y deporte en Marbella.">
+  <title>La Escuela | Club Serman Triatlón Marbella</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar__marca">
+      <span class="punto"></span>
+      Club Serman Triatlón <strong>Marbella</strong>
+    </div>
+    <ul class="navbar__enlaces">
+      <li><a href="index.html" class="nav-link">Inicio</a></li>
+      <li><a href="escuela.html" class="nav-link activo">La Escuela</a></li>
+      <li><a href="adultos.html" class="nav-link">Adultos</a></li>
+      <li><a href="galeria.html" class="nav-link">Galería</a></li>
+      <li><a href="noticias.html" class="nav-link">Noticias</a></li>
+      <li><a href="inscribete.html" class="nav-link">Inscríbete</a></li>
+      <li><a href="admin/" class="btn-admin">Administrar</a></li>
+    </ul>
+    <a href="https://wa.me/34655853395?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20La%20Escuela%20del%20Club%20Serman%20Triatl%C3%B3n%20Marbella" target="_blank" class="btn-contacto">Prueba una clase gratis</a>
+  </nav>
+
+  <header class="hero" style="padding: 4rem 1.5rem 3.5rem;">
+    <div class="hero__contenido" style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <span class="hero__etiqueta">Escuela de triatlón · Desde los 5 años · Marbella</span>
+      <h1 class="hero__titulo" style="font-size: clamp(2rem, 5vw, 3.5rem);">Crecemos<br>jugando.</h1>
+      <p class="hero__subtitulo" style="max-width: 700px; margin: 0 auto 2rem;">
+        La escuela del Club Serman Triatlón Marbella abre sus puertas a niños y niñas desde los 5 años.
+        Aprenden triatlón de forma divertida y adaptada a su edad, desarrollando valores
+        como el esfuerzo, el compañerismo y la superación personal.
+      </p>
+      <div class="hero__acciones">
+        <a href="inscribete.html" class="btn btn--primario">Apúntate Ya!</a>
+        <a href="https://wa.me/34655853395?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20La%20Escuela" target="_blank" class="btn btn--secundario">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="seccion container">
+    <div class="seccion-numerada" style="margin-bottom: 3rem;">
+      <div class="seccion-numerada__numero">01</div>
+      <div class="seccion-numerada__contenido">
+        <h2 class="seccion-numerada__titulo">Nuestra filosofía</h2>
+        <p class="seccion-numerada__texto">
+          En la <strong>Escuela del Club Serman Triatlón Marbella</strong> creemos que el deporte es la mejor herramienta
+          para educar en valores. No solo enseñamos a nadar, montar en bici y correr: enseñamos a
+          <strong>superarse, a trabajar en equipo y a disfrutar del camino</strong>.
+        </p>
+        <p class="seccion-numerada__texto">
+          Nuestros entrenadores titulados diseñan sesiones basadas en el <strong>juego y la progresión</strong>,
+          adaptadas a cada edad y nivel. Desde los 5 años hasta la categoría juvenil, cada niño
+          encuentra su lugar y avanza a su ritmo.
+        </p>
+        <ul style="list-style:none; color:#475569; line-height:2; margin-top:1rem;">
+          <li>✔️ <strong>Edades:</strong> 5 a 17 años (Prebenjamín a Juvenil)</li>
+          <li>✔️ <strong>Entrenadores:</strong> Titulados FETRI / Educación Física</li>
+          <li>✔️ <strong>Instalaciones:</strong> Piscina, pista atletismo, circuito ciclismo seguro</li>
+          <li>✔️ <strong>Competición:</strong> Circuito Escolar, Campeonatos de Andalucía y España</li>
+          <li>✔️ <strong>Valores:</strong> Esfuerzo, compañerismo, humildad, respeto</li>
+          <li>✔️ <strong>Primera clase:</strong> <strong>Gratis y sin compromiso</strong></li>
+        </ul>
+      </div>
+      <div class="seccion-numerada__imagen">
+        <img src="https://images.unsplash.com/photo-1571019613442-13b9fec401c6?w=800&q=80" alt="Niños en la escuela de triatlón">
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris container">
+    <h2 class="titulo-seccion" style="text-align:center; margin-bottom:2rem;"><span class="numero">02</span><span class="texto">Grupos por edad</span></h2>
+    <div class="grid-noticias" id="grid-escuela">
+      <!-- Se inyectan los grupos desde JS -->
+    </div>
+  </section>
+
+  <section class="seccion container" style="text-align:center;">
+    <h2 class="titulo-seccion" style="margin-bottom:1.5rem;"><span class="numero">03</span><span class="texto">Horarios orientativos</span></h2>
+    <div style="max-width: 700px; margin: 0 auto; text-align:left;">
+      <div style="background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radius); padding:1.5rem; margin-bottom:1rem; box-shadow:var(--sombra);">
+        <h3 style="color:var(--azul-profundo); margin-bottom:0.75rem; font-size:1.1rem;">🏊‍♂️ Natación</h3>
+        <p style="color:#475569;">Lunes y Miércoles · 17:30–18:30 / 18:30–19:30 (según grupo)</p>
+        <p style="color:#475569; font-size:0.9rem; margin-top:0.5rem;">Piscina Municipal / Club Náutico Marbella</p>
+      </div>
+      <div style="background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radius); padding:1.5rem; margin-bottom:1rem; box-shadow:var(--sombra);">
+        <h3 style="color:var(--azul-profundo); margin-bottom:0.75rem; font-size:1.1rem;">🚴‍♂️ Ciclismo / Carrera</h3>
+        <p style="color:#475569;">Martes y Jueves · 17:30–19:00 (combinado técnico + físico)</p>
+        <p style="color:#475569; font-size:0.9rem; margin-top:0.5rem;">Pista Atletismo / Circuito cerrado Parque Nagüeles</p>
+      </div>
+      <div style="background:var(--blanco); border:1px solid var(--borde); border-radius:var(--radius); padding:1.5rem; margin-bottom:1rem; box-shadow:var(--sombra);">
+        <h3 style="color:var(--azul-profundo); margin-bottom:0.75rem; font-size:1.1rem;">🏃‍♂️ Tecnificación / Competición</h3>
+        <p style="color:#475569;">Viernes · 17:00–19:00 (grupos rendimiento)</p>
+        <p style="color:#475569; font-size:0.9rem; margin-top:0.5rem;">Sesiones específicas + análisis vídeo</p>
+      </div>
+      <p style="color:#64748b; font-size:0.9rem; margin-top:1rem;"><em>Los horarios pueden variar según temporada y grupo. Confirmar al inscribirse.</em></p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--gris container" style="text-align:center;">
+    <h2 class="titulo-seccion" style="margin-bottom:1.5rem;"><span class="numero">04</span><span class="texto">¿Listo para empezar?</span></h2>
+    <p style="max-width: 600px; margin: 0 auto 2rem; color:#475569;">La primera clase es gratis. Ven a conocernos, prueba el ambiente y decide sin compromiso.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="inscribete.html" class="btn btn--primario" style="font-size:1.1rem; padding:1rem 2rem;">Quiero probar gratis</a>
+      <a href="https://wa.me/34655853395?text=Hola,%20quiero%20probar%20una%20clase%20en%20La%20Escuela%20del%20Club%20Serman%20Triatl%C3%B3n%20Marbella" target="_blank" class="btn btn--secundario" style="font-size:1.1rem; padding:1rem 2rem;">Escríbenos por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__marca">
+            <span class="punto"></span>
+            Club Serman Triatlón <strong>Marbella</strong>
+          </div>
+          <p class="footer__descripcion">
+            Club deportivo dedicado al triatlón en Marbella y la Costa del Sol desde 2004.
+            Escuela para niños desde 5 años, grupos de adultos y equipo de competición.
+          </p>
+          <div class="footer__redes">
+            <a href="https://www.facebook.com/triatlonmarbella/" target="_blank" rel="noopener" title="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.instagram.com/triatlonmarbella?igsh=MW81dG85ajduNmd2OA==" target="_blank" rel="noopener" title="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>El club</div>
+          <ul class="footer__lista">
+            <li><a href="index.html#quienes-somos">Quiénes somos</a></li>
+            <li><a href="escuela.html">La Escuela</a></li>
+            <li><a href="adultos.html">Adultos</a></li>
+            <li><a href="noticias.html">Noticias</a></li>
+            <li><a href="galeria.html">Galería</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>Entrena con nosotros</div>
+          <ul class="footer__lista">
+            <li><a href="escuela.html">Escuela (5+ años)</a></li>
+            <li><a href="adultos.html">Grupos adultos</a></li>
+            <li><a href="inscribete.html">Equipo competición</a></li>
+            <li><a href="inscribete.html">Clase de prueba gratis</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__col-title"><span class="raya"></span>Contacto</div>
+          <div class="footer__contacto">
+            <p>📞 <a href="tel:+34655853395">655 853 395</a></p>
+            <p>✉️ <a href="mailto:info@triatlonmarbella.com">info@triatlonmarbella.com</a></p>
+            <p>📍 Marbella, Málaga</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer__divisor">
+        &copy; 2025 Club Serman Triatlón Marbella. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Datos de los grupos de la escuela (en producción vendrían de la API /admin)
+    const gruposEscuela = [
+      {
+        categoria: 'Prebenjamín / Benjamín',
+        titulo: 'Peques (5-8 años)',
+        descripcion: 'Iniciación al triatlón mediante juegos, psicomotricidad y multideporte. Diversión garantizada.',
+        detalles: ['5-8 años', '2 días/semana', 'Juegos y habilidades'],
+        imagen: 'https://images.unsplash.com/photo-1571019613442-13b9fec401c6?w=800&q=80'
+      },
+      {
+        categoria: 'Alevín / Infantil',
+        titulo: 'Escuela (9-12 años)',
+        descripcion: 'Técnica de natación, ciclismo y carrera. Introducción a la competición escolar.',
+        detalles: ['9-12 años', '3 días/semana', 'Técnica + competición'],
+        imagen: 'https://images.unsplash.com/photo-1544717304-23676e7e172e?w=800&q=80'
+      },
+      {
+        categoria: 'Cadete / Juvenil',
+        titulo: 'Rendimiento (13-17 años)',
+        descripcion: 'Entrenamiento estructurado, planificación anual y preparación para campeonatos.',
+        detalles: ['13-17 años', '4-5 días/semana', 'Alto rendimiento'],
+        imagen: 'https://images.unsplash.com/photo-1552022645-c488c2e969f6?w=800&q=80'
+      }
+    ];
+
+    function renderGrupo(g) {
+      return `
+        <article class="grupo-card">
+          <img src="${g.imagen}" alt="${g.titulo}" class="grupo-card__imagen">
+          <div class="grupo-card__cuerpo">
+            <span class="grupo-card__categoria">${g.categoria}</span>
+            <h3 class="grupo-card__titulo">${g.titulo}</h3>
+            <p class="grupo-card__descripcion">${g.descripcion}</p>
+            <div class="grupo-card__detalles">
+              ${g.detalles.map(d => `<span class="grupo-card__detalle">${d}</span>`).join('')}
+            </div>
+            <div class="grupo-card__pie">
+              <a href="inscribete.html" class="btn-ver">Inscribirse →</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('grid-escuela');
+      if (grid) {
+        grid.innerHTML = gruposEscuela.map(renderGrupo).join('');
+      }
+    });
+  </script>
+</body>
+</html>

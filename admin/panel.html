@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de administración | Club Serman Triatlón Marbella</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="admin-nav">
+    <div class="admin-nav__marca">
+      <span class="punto"></span>
+      Club Serman Triatlón <strong>Marbella</strong> — Administración
+    </div>
+    <div class="admin-nav__acciones">
+      <span id="usuario-logueado" style="color:var(--blanco); font-weight:600; font-size:0.9rem;"></span>
+      <button id="btn-salir" class="btn-salir">Cerrar sesión</button>
+      <a href="../index.html" class="btn-salir" style="background:transparent; border:none; color:#93c5fd; padding:0;">← Sitio público</a>
+    </div>
+  </nav>
+
+  <div class="admin-container">
+    <!-- Tabs de navegación -->
+    <div class="admin-tabs" role="tablist" aria-label="Secciones del panel">
+      <button role="tab" class="admin-tab activo" data-tab="noticias" aria-selected="true">📰 Noticias</button>
+      <button role="tab" class="admin-tab" data-tab="galeria" aria-selected="false">🖼️ Galería</button>
+      <button role="tab" class="admin-tab" data-tab="colaboradores" aria-selected="false">🤝 Colaboradores</button>
+      <button role="tab" class="admin-tab" data-tab="entrenadores" aria-selected="false">👨‍🏫 Entrenadores</button>
+      <button role="tab" class="admin-tab" data-tab="inscripciones" aria-selected="false">📝 Inscripciones</button>
+    </div>
+
+    <div id="msg" class="msg msg--ok" style="display:none;"></div>
+
+    <!-- Panel NOTICIAS -->
+    <div class="tab-panel activo" id="panel-noticias" role="tabpanel" aria-labelledby="tab-noticias">
+      <div class="toolbar">
+        <h1 class="titulo-pagina" style="margin:0;"><span class="raya"></span>Gestión de noticias</h1>
+        <a href="editar.html" class="btn-primario">+ Añadir noticia</a>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th>Título</th>
+              <th style="width:220px;">Enlace</th>
+              <th style="width:140px;">PDF</th>
+              <th style="width:110px;">Estado</th>
+              <th style="width:150px;">Creada</th>
+              <th style="width:170px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-noticias">
+            <!-- filas inyectadas por JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <p id="vacio-noticias" class="vacio-panel" style="display:none;">
+        No hay noticias registradas. <a href="editar.html">Añadir la primera noticia</a>.
+      </p>
+    </div>
+
+    <!-- Panel GALERÍA -->
+    <div class="tab-panel" id="panel-galeria" role="tabpanel" aria-labelledby="tab-galeria" hidden>
+      <div class="toolbar">
+        <h1 class="titulo-pagina" style="margin:0;"><span class="raya"></span>Gestión de galería</h1>
+        <a href="editar-galeria.html" class="btn-primario">+ Añadir foto</a>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;">#</th>
+              <th style="width:80px;">Miniatura</th>
+              <th>Título</th>
+              <th style="width:140px;">Categoría</th>
+              <th style="width:80px;">Orden</th>
+              <th style="width:100px;">Estado</th>
+              <th style="width:150px;">Creada</th>
+              <th style="width:170px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-galeria">
+          </tbody>
+        </table>
+      </div>
+      <p id="vacio-galeria" class="vacio-panel" style="display:none;">No hay fotos. <a href="editar-galeria.html">Añadir la primera</a>.</p>
+    </div>
+
+    <!-- Panel COLABORADORES -->
+    <div class="tab-panel" id="panel-colaboradores" role="tabpanel" aria-labelledby="tab-colaboradores" hidden>
+      <div class="toolbar">
+        <h1 class="titulo-pagina" style="margin:0;"><span class="raya"></span>Gestión de colaboradores</h1>
+        <a href="editar-colaborador.html" class="btn-primario">+ Añadir colaborador</a>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th style="width:80px;">Logo</th>
+              <th>Nombre</th>
+              <th style="width:250px;">URL</th>
+              <th style="width:80px;">Orden</th>
+              <th style="width:100px;">Estado</th>
+              <th style="width:170px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-colaboradores">
+          </tbody>
+        </table>
+      </div>
+      <p id="vacio-colaboradores" class="vacio-panel" style="display:none;">No hay colaboradores. <a href="editar-colaborador.html">Añadir el primero</a>.</p>
+    </div>
+
+    <!-- Panel ENTRENADORES -->
+    <div class="tab-panel" id="panel-entrenadores" role="tabpanel" aria-labelledby="tab-entrenadores" hidden>
+      <div class="toolbar">
+        <h1 class="titulo-pagina" style="margin:0;"><span class="raya"></span>Gestión de entrenadores</h1>
+        <a href="editar-entrenador.html" class="btn-primario">+ Añadir entrenador</a>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th style="width:80px;">Foto</th>
+              <th>Nombre</th>
+              <th style="width:150px;">Rol</th>
+              <th style="width:80px;">Orden</th>
+              <th style="width:100px;">Estado</th>
+              <th style="width:170px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-entrenadores">
+          </tbody>
+        </table>
+      </div>
+      <p id="vacio-entrenadores" class="vacio-panel" style="display:none;">No hay entrenadores. <a href="editar-entrenador.html">Añadir el primero</a>.</p>
+    </div>
+
+    <!-- Panel INSCRIPCIONES -->
+    <div class="tab-panel" id="panel-inscripciones" role="tabpanel" aria-labelledby="tab-inscripciones" hidden>
+      <div class="toolbar">
+        <h1 class="titulo-pagina" style="margin:0;"><span class="raya"></span>Inscripciones recibidas</h1>
+      </div>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th style="width:150px;">Grupo</th>
+              <th>Nombre</th>
+              <th style="width:200px;">Email</th>
+              <th style="width:130px;">Teléfono</th>
+              <th style="width:120px;">Fecha nac.</th>
+              <th style="width:130px;">Estado</th>
+              <th style="width:150px;">Recibida</th>
+              <th style="width:170px;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-inscripciones">
+          </tbody>
+        </table>
+      </div>
+      <p id="vacio-inscripciones" class="vacio-panel" style="display:none;">No hay inscripciones todavía.</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

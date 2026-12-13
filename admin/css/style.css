@@ -1,0 +1,472 @@
+/* ---------- Club Triatlón Marbella - Panel de administración (azul, blanco, amarillo) ---------- */
+:root {
+  --azul-profundo: #0b2545;
+  --azul-mar: #1d5fae;
+  --azul-fuerte: #083d6b;
+  --azul-claro: #e3f2fd;
+  --azul-suave: #f5f9fd;
+  --amarillo: #facc15;
+  --amarillo-oscuro: #d97706;
+  --blanco: #ffffff;
+  --gris-texto: #334155;
+  --gris-suave: #f8fafc;
+  --borde: #cbd5e1;
+  --sombra: 0 4px 12px rgba(11, 37, 69, 0.08);
+  --radius: 10px;
+  --peligro: #dc2626;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--gris-texto);
+  background: var(--azul-suave);
+  line-height: 1.6;
+}
+
+a { color: var(--azul-mar); text-decoration: none; }
+a:hover { color: var(--amarillo-oscuro); }
+
+/* ---------- Navbar admin ---------- */
+.admin-nav {
+  background: var(--azul-profundo);
+  color: var(--blanco);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: var(--sombra);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.admin-nav__marca {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--blanco);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: auto;
+}
+.admin-nav__marca .punto {
+  width: 9px; height: 9px; background: var(--amarillo); border-radius: 50%;
+}
+
+.admin-nav__acciones {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-salir {
+  background: rgba(255,255,255,0.12);
+  color: var(--blanco);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+}
+.btn-salir:hover { background: rgba(255,255,255,0.2); text-decoration: none; }
+
+.btn-primario {
+  background: var(--amarillo);
+  color: var(--azul-profundo);
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 10px rgba(250, 204, 21, 0.35);
+}
+.btn-primario:hover { background: var(--amarillo-oscuro); color: var(--blanco); text-decoration: none; }
+
+.btn-texto {
+  background: transparent;
+  color: var(--azul-mar);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.btn-texto:hover { color: var(--amarillo-oscuro); }
+
+/* ---------- Contenedor admin ---------- */
+.admin-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.titulo-pagina {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--azul-profundo);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  letter-spacing: -0.5px;
+}
+.titulo-pagina .raya {
+  width: 6px; height: 28px; background: var(--amarillo); border-radius: 3px;
+}
+
+/* ---------- Login ---------- */
+.login-wrap {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  box-shadow: var(--sombra-fuerte);
+}
+
+.login-card h2 {
+  text-align: center;
+  color: var(--azul-profundo);
+  margin-bottom: 2rem;
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.campo {
+  margin-bottom: 1.25rem;
+}
+.campo label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--azul-profundo);
+  margin-bottom: 0.45rem;
+}
+.campo input {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.campo input:focus {
+  outline: none;
+  border-color: var(--azul-mar);
+  box-shadow: 0 0 0 3px rgba(29, 95, 174, 0.15);
+}
+
+.msg {
+  padding: 0.85rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+  display: none;
+  font-weight: 600;
+}
+.msg--error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.msg--ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Tabla ---------- */
+.tabla-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radius);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+  margin-bottom: 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borde);
+}
+
+th {
+  background: var(--azul-suave);
+  color: var(--azul-profundo);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--azul-claro); }
+
+.estado {
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.25rem 0.7rem;
+  border-radius: 12px;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.estado--activo { background: #dcfce7; color: #166534; }
+.estado--inactivo { background: #fee2e2; color: #991b1b; }
+
+.acciones-tabla {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-editar {
+  background: var(--azul-mar);
+  color: var(--blanco);
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-editar:hover { background: var(--azul-fuerte); text-decoration: none; }
+
+.btn-borrar {
+  background: var(--peligro);
+  color: var(--blanco);
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-borrar:hover { background: #b91c1c; text-decoration: none; }
+
+.vacio-panel {
+  text-align: center;
+  padding: 3rem;
+  color: #64748b;
+}
+
+/* ---------- Formulario ---------- */
+.form-card {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--sombra);
+  max-width: 720px;
+}
+
+.form-card h2 {
+  color: var(--azul-profundo);
+  margin-bottom: 1.75rem;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.campo.file label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--azul-profundo);
+  margin-bottom: 0.45rem;
+  display: block;
+}
+
+.campo input[type="text"],
+.campo input[type="url"],
+.campo textarea,
+.campo select {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.campo input[type="text"]:focus,
+.campo input[type="url"]:focus,
+.campo textarea:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--azul-mar);
+  box-shadow: 0 0 0 3px rgba(29, 95, 174, 0.15);
+}
+
+.campo textarea {
+  min-height: 150px;
+  font-family: inherit;
+}
+
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.ayuda {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 0.35rem;
+  display: block;
+}
+
+.archivo-actual {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #64748b;
+  word-break: break-all;
+}
+.archivo-actual a { color: var(--azul-mar); font-weight: 700; }
+
+.botones-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.btn-guardar {
+  background: var(--azul-profundo);
+  color: var(--blanco);
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.3);
+}
+.btn-guardar:hover { background: var(--azul-fuerte); text-decoration: none; }
+.btn-guardar:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.fila-dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* ---------- Admin Tabs ---------- */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.admin-tab {
+  background: var(--azul-suave);
+  color: var(--azul-profundo);
+  border: 1px solid var(--borde);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transicion);
+  white-space: nowrap;
+}
+
+.admin-tab:hover {
+  background: var(--azul-claro);
+  border-color: var(--azul-mar);
+}
+
+.admin-tab.activo {
+  background: var(--azul-profundo);
+  color: var(--blanco);
+  border-color: var(--azul-profundo);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.activo {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Thumbnail en tablas */
+.thumb-cell img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--borde);
+}
+
+/* Select estado en inscripciones */
+.estado-select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  background: var(--blanco);
+  color: var(--azul-profundo);
+  font-weight: 600;
+}
+
+.estado-select:focus {
+  outline: none;
+  border-color: var(--azul-mar);
+  box-shadow: 0 0 0 3px rgba(29, 95, 174, 0.15);
+}
+
+/* Responsive tabs */
+@media (max-width: 640px) {
+  .fila-dos { grid-template-columns: 1fr; }
+  .admin-nav { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .admin-nav__acciones { justify-content: flex-end; width: 100%; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .toolbar .btn-primario { width: 100%; justify-content: center; }
+  .admin-tabs { justify-content: center; }
+  .admin-tab { padding: 0.5rem 0.8rem; font-size: 0.85rem; }
+}
